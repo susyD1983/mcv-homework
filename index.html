@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>MC&amp;V — My homework on joining MC&amp;V</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --brown:#524135; --brown-d:#2E231D; --brown-m:#7A6557;
+    --ink:#1E1915; --ink2:#3D3330; --muted:#6B5D56; --muted2:#A69890;
+    --orange:#FF6623; --orange-d:#B3471A; --orange-l:#FF8C57; --orange-soft:#FFD7C2;
+    --tan:#E7AD81; --tan-d:#C4875A; --tan-soft:#F7E2CD;
+    --line:#D9CFC9; --line2:#D5C4B6; --panel:#F2EDE9; --page:#FAF7F5; --bg:#ffffff;
+    --sans:"Helvetica Neue",Helvetica,Arial,"Inter",sans-serif;
+    --grad:linear-gradient(135deg,#FF6623 0%,#E0571C 36%,#9a4a4e 66%,#4E455B 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:#ece6df;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1160px;margin:0 auto;background:var(--page);overflow:hidden}
+
+  /* cover */
+  .cover{padding:74px 56px 50px}
+  .cover-top{display:flex;justify-content:space-between;align-items:flex-start;gap:36px;flex-wrap:wrap}
+  .eyebrow{font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+  .eyebrow .d{display:inline-block;width:11px;height:11px;background:var(--grad);transform:rotate(45deg);margin-right:11px;font-size:0;border-radius:1px;vertical-align:middle}
+  .cover h1{font-size:122px;font-weight:900;line-height:.84;letter-spacing:-.058em;color:var(--ink);margin-top:18px;-webkit-text-stroke:.6px var(--ink)}
+  .cover-card{background:var(--ink);color:#fff;border-radius:18px;padding:28px 30px;max-width:400px;flex:1 1 340px}
+  .cover-card h3{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .cover-card p{margin-top:12px;font-size:14.5px;color:#C8BEB6;line-height:1.55}
+  .idx-rule{height:4px;border-radius:2px;background:var(--grad);margin:46px 0 22px}
+  .idx{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .idx .pill{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 16px;font-weight:800;font-size:14px;color:var(--ink)}
+  .idx .pill span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:3px}
+
+  /* chapter divider */
+  .divider{position:relative;background:var(--orange);color:#fff;padding:56px 56px}
+  .divider .eyebrow{color:#fff}
+  .divider .ghost{position:absolute;top:26px;right:54px;font-size:124px;font-weight:900;color:rgba(255,255,255,.22);letter-spacing:-.06em;line-height:1}
+  .divider h2{font-size:74px;font-weight:900;letter-spacing:-.05em;line-height:.92;margin-top:14px;color:#fff;-webkit-text-stroke:.6px #fff}
+  .divider p{margin-top:16px;font-size:17px;color:#fff;opacity:.94;max-width:72ch;line-height:1.5}
+
+  /* section header band */
+  section{border-top:1px solid var(--line)}
+  .band{position:relative;background:var(--ink);color:#fff;padding:58px 56px 52px}
+  .band .eyebrow{color:var(--orange)}
+  .band .ghost{position:absolute;top:24px;right:54px;font-size:120px;font-weight:900;color:#3a3330;letter-spacing:-.06em;line-height:1}
+  .band h2{font-size:64px;font-weight:900;line-height:.92;letter-spacing:-.05em;color:var(--page);margin-top:14px;max-width:19ch;-webkit-text-stroke:.5px var(--page)}
+  .band .sub{margin-top:18px;font-size:17px;color:#cabfb4;max-width:76ch;line-height:1.5}
+
+  /* content */
+  .content{padding:40px 56px 50px;background:var(--page)}
+  .viz{border:1px solid var(--line);border-radius:16px;padding:28px 24px;background:var(--bg)}
+  .viz+.viz{margin-top:14px}
+  .viz svg{width:100%;height:auto;display:block}
+  .cap{margin-top:14px;font-size:13.5px;color:var(--muted);max-width:840px;line-height:1.6}
+  .cap b{color:var(--brown);font-weight:800}
+
+  .pull{margin-top:22px;border-radius:14px;padding:26px 30px;color:#fff;background:var(--brown)}
+  .pull.orange{background:var(--grad)}
+  .pull .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.85}
+  .pull .v{font-size:25px;font-weight:900;margin-top:10px;line-height:1.28;letter-spacing:-.025em}
+  .pull .v em{font-style:normal;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px}
+
+  .pull .q{margin-top:14px;font-style:italic;font-size:15.5px;font-weight:600;color:rgba(255,255,255,.92);line-height:1.45}
+  .pull .q cite{display:block;margin-top:6px;font-style:normal;font-weight:800;font-size:11.5px;letter-spacing:.03em;color:rgba(255,255,255,.72)}
+  .quote{margin-top:18px;border-left:4px solid var(--orange);padding:2px 0 2px 18px}
+  .quote p{font-size:16.5px;font-style:italic;color:var(--ink2);line-height:1.5}
+  .quote cite{display:block;margin-top:8px;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.03em;color:var(--muted)}
+
+  .label{margin-top:24px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .chip{background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:14.5px;letter-spacing:-.01em}
+
+  .trans{display:flex;align-items:center;gap:16px;margin-top:4px;flex-wrap:wrap}
+  .trans .from,.trans .to{flex:1;min-width:230px;border-radius:14px;padding:18px 22px}
+  .trans .from{background:#fff;border:1px solid var(--line)}
+  .trans .to{background:var(--orange-soft);border:1px solid var(--orange-l)}
+  .trans .lab{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+  .trans .from .lab{color:var(--muted)}.trans .to .lab{color:var(--orange-d)}
+  .trans .words{font-size:19px;font-weight:900;margin-top:6px;color:var(--brown);letter-spacing:-.02em}
+  .trans .ar{font-size:26px;color:var(--orange);font-weight:800}
+
+  .ben{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:14px;margin-top:18px}
+  .bcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;transition:.15s}
+  .bcard:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,102,35,.10)}
+  .bcard .bl{display:inline-flex;width:28px;height:28px;border-radius:7px;background:var(--ink);color:#fff;font-size:14px;font-weight:800;align-items:center;justify-content:center}
+  .bcard .dot{display:inline-block;width:12px;height:12px;background:var(--orange);transform:rotate(45deg)}
+  .bcard h4{font-size:15px;font-weight:800;margin-top:11px;color:var(--ink);line-height:1.3}
+  .bcard p{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+
+  .pos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  .pcol{border-radius:14px;padding:24px}
+  .pno{background:#fff;border:1px solid var(--line)}
+  .pyes{background:var(--orange-soft);border:1px solid var(--orange-l)}
+  .ptag{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .pno .ptag{color:var(--muted)}.pyes .ptag{color:var(--orange-d)}
+  .pcol p{margin-top:12px;font-size:16px;font-weight:600;line-height:1.45;color:var(--brown)}
+  .pyes strong{color:var(--orange-d);font-weight:800}
+
+  footer{padding:28px 56px 44px;background:var(--page);border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;letter-spacing:.02em}
+  text{font-family:var(--sans)}
+
+  /* ===== Chapter 2: distinct theme (brown bands · tan accent · warm body) ===== */
+  .c2 .band{background:#2E231D}
+  .c2 .band .eyebrow{color:#E7AD81}
+  .c2 .band .ghost{color:#54402f}
+  .c2 .content{background:#F3EADF}
+  .c2 .viz{border-color:#E6D8C8}
+  .c2 .bcard{border-color:#E6D8C8}
+  .c2 .trans .from{border-color:#E6D8C8}
+  .c2 .pcol.pno{border-color:#E6D8C8}
+  .divider.div2{background:#2E231D}
+  .divider.div2 .eyebrow{color:#E7AD81}
+
+  .pull.ink{background:var(--ink)}
+
+  /* ===== Chapter 3: distinct theme (rust accent · cool body) ===== */
+  .c3 .band{background:#241712}
+  .c3 .band .eyebrow{color:#FF8C57}
+  .c3 .band .ghost{color:#4a2c22}
+  .c3 .content{background:#EFEAE4}
+  .c3 .viz{border-color:#E1D9CF}
+  .c3 .bcard{border-color:#E1D9CF}
+  .c3 .bcard .dot{background:#B3471A}
+  .c3 .trans .from{border-color:#E1D9CF}
+  .c3 .pcol.pno{border-color:#E1D9CF}
+  .divider.div3{background:#B3471A}
+  .divider.div3 .eyebrow{color:#FFE3D3}
+
+  /* ===== Chapter 4: orange bands · cream body ===== */
+  .c4 .band{background:#FF6623}
+  .c4 .band .eyebrow{color:#fff}
+  .c4 .band .ghost{color:#e0581c}
+  .c4 .band h2{color:#fff}
+  .c4 .band .sub{color:#ffe7db}
+  .c4 .content{background:#FFF6F1}
+  .c4 .viz{border-color:#F3D9C9}
+  .c4 .bcard{border-color:#F3D9C9}
+  .c4 .trans .from{border-color:#F3D9C9}
+  .c4 .pcol.pno{border-color:#F3D9C9}
+  .divider.div4{background:#1E1915}
+  .divider.div4 .eyebrow{color:#FF8C57}
+
+  /* ===== Chapter 5: cool slate (risks) ===== */
+  .c5 .band{background:#393143}
+  .c5 .band .eyebrow{color:#FF8C57}
+  .c5 .band .ghost{color:#52495f}
+  .c5 .content{background:#EEEBF0}
+  .c5 .viz{border-color:#DBD5DF}
+  .c5 .bcard{border-color:#DBD5DF}
+  .c5 .pcol.pno{border-color:#DBD5DF}
+  .divider.div5{background:#393143}
+  .divider.div5 .eyebrow{color:#FF8C57}
+
+  /* ===== Chapter 6: premium espresso (value) ===== */
+  .c6 .band{background:#3a2a1c}
+  .c6 .band .eyebrow{color:#E7AD81}
+  .c6 .band .ghost{color:#5a4534}
+  .c6 .content{background:#F6EFE6}
+  .c6 .viz{border-color:#E6D8C8}
+  .c6 .bcard{border-color:#E6D8C8}
+  .c6 .pcol.pno{border-color:#E6D8C8}
+  .c6 .trans .from{border-color:#E6D8C8}
+  .divider.div6{background:#3a2a1c}
+  .divider.div6 .eyebrow{color:#E7AD81}
+
+  /* ===== Chapter 7: deep green-slate (value creation / revenue) ===== */
+  .c7 .band{background:#22312b}
+  .c7 .band .eyebrow{color:#E7AD81}
+  .c7 .band .ghost{color:#37463f}
+  .c7 .content{background:#EDF1ED}
+  .c7 .viz{border-color:#D5DCD6}
+  .c7 .bcard{border-color:#D5DCD6}
+  .c7 .trans .from{border-color:#D5DCD6}
+  .c7 .pcol.pno{border-color:#D5DCD6}
+  .divider.div7{background:#22312b}
+  .divider.div7 .eyebrow{color:#E7AD81}
+
+  /* ===== Chapter 8: Brand Production OS — deepest warm black, orange accent ===== */
+  .c8 .band{background:#17140f}
+  .c8 .band .eyebrow{color:#FF8C57}
+  .c8 .band .ghost{color:#332b20}
+  .c8 .content{background:#F4EDE1}
+  .c8 .viz{border-color:#E3D7C4}
+  .c8 .bcard{border-color:#E3D7C4}
+  .c8 .pcol.pno{border-color:#E3D7C4}
+  .divider.div8{background:#FF6623}
+  .divider.div8 .eyebrow{color:#fff}
+  .divider.div8 .ghost{color:#e0581c}
+
+  /* ===== Chapter 9: navy-slate (the build / structure) ===== */
+  .c9 .band{background:#232a33}
+  .c9 .band .eyebrow{color:#FF8C57}
+  .c9 .band .ghost{color:#3a4350}
+  .c9 .content{background:#ECEEF1}
+  .c9 .viz{border-color:#D6DAE0}
+  .c9 .bcard{border-color:#D6DAE0}
+  .c9 .pcol.pno{border-color:#D6DAE0}
+  .divider.div9{background:#232a33}
+  .divider.div9 .eyebrow{color:#FF8C57}
+
+  .gtable{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .gtable .row{display:grid;grid-template-columns:1fr 1fr}
+  .gtable .row+.row{border-top:1px solid var(--line)}
+  .gtable .cell{padding:14px 16px;font-size:13.5px;color:var(--ink2);line-height:1.45}
+  .gtable .cell:first-child{border-right:1px solid var(--line)}
+  .gtable .h{font-weight:800;background:var(--ink);color:#fff;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  @media(max-width:680px){.gtable .row{grid-template-columns:1fr}.gtable .cell:first-child{border-right:none;border-bottom:1px solid var(--line)}}
+
+  .bcard .cv{display:block;margin-top:7px;font-size:11px;font-weight:800;color:#B3471A;text-transform:uppercase;letter-spacing:.04em}
+  .bcard ul{margin:9px 0 0 16px;padding:0}
+  .bcard li{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .statbox{margin-top:22px;border-radius:14px;padding:26px 30px;background:var(--ink);color:#fff;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .statbox .big{font-size:56px;font-weight:900;color:#FF8C57;letter-spacing:-.03em;line-height:1}
+  .statbox .txt{font-size:15px;color:#cabfb4;max-width:62ch;line-height:1.5}
+
+  /* big bold statement block */
+  .statement{background:var(--ink);color:#fff;padding:78px 56px}
+  .statement h2{font-size:70px;font-weight:900;letter-spacing:-.05em;line-height:.94;max-width:20ch;-webkit-text-stroke:.6px #fff}
+  .statement h2 u{text-decoration-color:var(--orange);text-underline-offset:8px;text-decoration-thickness:6px}
+  .statement p{margin-top:20px;font-size:18px;color:#cabfb4;max-width:66ch;line-height:1.55}
+
+  /* cinematic dark chapter headers — full-bleed, subtitles hidden so the big type jumps */
+  .divider{background:#15120e !important;background-image:radial-gradient(120% 95% at 80% 18%, rgba(255,102,35,.22), rgba(21,18,14,0) 60%) !important;background-size:cover;background-position:center}
+  .divider .eyebrow{color:#FF8C57}
+  .divider .ghost{color:rgba(255,255,255,.15)}
+  .divider p{display:none}
+  .cover{background:#15120e;background-image:radial-gradient(110% 85% at 84% 14%, rgba(255,102,35,.20), rgba(21,18,14,0) 62%);background-size:cover;background-position:center}
+  .cover h1{color:#fff}
+  .cover .eyebrow{color:#FF8C57}
+  .cover-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+  .cover-card p{color:#dccfc4}
+  .idx,.idx-rule{display:none}
+
+  /* smooth floating navigation, reachable anywhere */
+  .voplayer{display:flex;align-items:center;gap:16px;margin-top:26px;padding:15px 20px;background:#fff;border:1px solid #E3D7C4;border-radius:16px;box-shadow:0 10px 30px rgba(30,25,21,.08);max-width:520px}
+  .vobtn{flex:none;width:54px;height:54px;border-radius:999px;border:none;cursor:pointer;background:var(--grad);color:#fff;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(255,102,35,.4)}
+  .vobtn:hover{filter:brightness(1.06)}
+  .votxt{display:flex;flex-direction:column;gap:2px}
+  .votxt b{font-size:15px;font-weight:900;color:#1E1915;letter-spacing:-.01em}
+  .votxt span{font-size:12.5px;color:#6B5D56;font-weight:600}
+  .navbtn{position:fixed;top:16px;right:16px;z-index:80;background:var(--grad);color:#fff;border:none;border-radius:999px;padding:11px 18px;font:800 13px/1 var(--sans);letter-spacing:.03em;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.3)}
+  .navbtn:hover{filter:brightness(1.06)}
+  .navmenu{position:fixed;top:58px;right:16px;z-index:80;width:286px;max-height:80vh;overflow:auto;background:#1b1712;border:1px solid #3a3330;border-radius:16px;padding:9px;box-shadow:0 20px 56px rgba(0,0,0,.45);opacity:0;transform:translateY(-8px);pointer-events:none;transition:.18s}
+  .navmenu.open{opacity:1;transform:none;pointer-events:auto}
+  .navmenu a{display:block;padding:10px 12px;border-radius:10px;color:#f3ece1;text-decoration:none;font-weight:800;font-size:13.5px}
+  .navmenu a span{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#FF8C57;margin-bottom:2px}
+  .navmenu a:hover{background:#27201a}
+  html{scroll-behavior:smooth}
+
+  /* website polish: scroll progress, reveal-on-scroll, active nav, hairline accents */
+  .progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:90;background:rgba(0,0,0,.06)}
+  .progress-bar{height:100%;width:0;background:var(--grad);transition:width .08s linear}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .navmenu a.active{background:#2a221b}
+  .navmenu a.active span{color:#FF6623}
+  .band .eyebrow,.divider .eyebrow{display:inline-block;padding-bottom:6px;border-bottom:2px solid rgba(255,102,35,.35)}
+  .viz{transition:box-shadow .2s, transform .2s}
+  .viz:hover{box-shadow:0 14px 40px rgba(82,65,53,.12)}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  @media(max-width:760px){
+    .statement h2{font-size:36px}
+    .cover h1{font-size:60px}.band h2,.divider h2{font-size:40px}.band .ghost,.divider .ghost{font-size:64px}
+    .idx{grid-template-columns:repeat(2,1fr)}.pos{grid-template-columns:1fr}
+    .cover,.band,.content,.divider,footer{padding-left:24px;padding-right:24px}
+  }
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-bar" id="progressbar"></div></div>
+<button class="navbtn" onclick="var m=document.getElementById('navmenu');m.classList.toggle('open')">☰ Chapters</button>
+<nav class="navmenu" id="navmenu" onclick="this.classList.remove('open')">
+  <a href="#top"><span>Cover</span>My homework on joining MC&amp;V</a>
+  <a href="#ch1"><span>Chapter 1</span>Why we do it</a>
+  <a href="#ch2"><span>Chapter 2</span>Why AI</a>
+  <a href="#ch3"><span>Chapter 3</span>Competition</a>
+  <a href="#ch4"><span>Chapter 4</span>What we build</a>
+  <a href="#ch5"><span>Chapter 5</span>Challenges &amp; risks</a>
+  <a href="#ch6"><span>Chapter 6</span>Value architecture &amp; creation</a>
+  <a href="#ch8"><span>Chapter 7</span>Brand Production OS</a>
+  <a href="#ch9"><span>Chapter 8</span>The build</a>
+  <a href="#ch10"><span>Chapter 9</span>Let's discuss</a>
+</nav>
+<div class="wrap">
+
+  <!-- ============ COVER ============ -->
+  <div class="cover" id="top">
+    <div class="cover-top">
+      <div>
+        <div class="eyebrow"><span class="d">◆</span>MC&amp;V</div>
+        <h1>My homework on<br>joining MC&amp;V.</h1>
+      </div>
+      <div class="cover-card">
+        <h3>So… it's a yes.</h3>
+        <p>I love what MC&amp;V is: founders I want to work with, sharp positioning, timing on our side, and a few strategic ideas I'm itching to build out. My bar is simple — kind, fun people; the front edge of AI; something I co-own and throw myself into. <b style="color:#fff">MC&amp;V clears all three.</b></p>
+        <p>It's a big call, so I did the work. I sat with the <b style="color:#fff">why, the how and the what</b> until I could feel it, not just pitch it. This deck is that thinking. I'd love to walk you through it, find where we already see it the same way, and surface anything worth closing first. Along the way I also rediscovered a thread of my own I still want to pull — ideally with you.</p>
+      </div>
+    </div>
+    <div class="idx-rule"></div>
+    <div class="idx">
+      <div class="pill"><span>1.1 · Why we do it</span>Fragmented silos</div>
+      <div class="pill"><span>1.2 · Why we do it</span>Algorithmic media</div>
+      <div class="pill"><span>1.3 · Why we do it</span>One idea, many assets</div>
+      <div class="pill"><span>1.4 · Why we do it</span>AI flywheel</div>
+      <div class="pill"><span>1.5 · Why we do it</span>Platform, not vendor</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#C4875A">2.1 · Why AI</span>Superpower in the right hands</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#C4875A">2.2 · Why AI</span>Floor rises, ceiling needs people</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#C4875A">2.3 · Why AI</span>Exceptional depends on humans</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#C4875A">2.4 · Why AI</span>Craft moves where it lives</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#C4875A">2.5 · Why AI</span>Machine generates, humans lead</div>
+      <div class="pill" style="border-color:#E1D9CF"><span style="color:#B3471A">3.1 · Competition</span>Market in compression</div>
+      <div class="pill" style="border-color:#E1D9CF"><span style="color:#B3471A">3.2 · Competition</span>Incumbents are stuck</div>
+      <div class="pill" style="border-color:#E1D9CF"><span style="color:#B3471A">3.3 · Competition</span>A human problem</div>
+      <div class="pill" style="border-color:#E1D9CF"><span style="color:#B3471A">3.4 · Competition</span>Challengers built to win</div>
+      <div class="pill" style="border-color:#E1D9CF"><span style="color:#B3471A">3.5 · Competition</span>Smaller teams, better tools</div>
+      <div class="pill" style="border-color:#E1D9CF"><span style="color:#B3471A">3.6 · Competition</span>The opening</div>
+      <div class="pill" style="border-color:#F3D9C9"><span style="color:#d9531a">4.1 · What we build</span>Lean production service</div>
+      <div class="pill" style="border-color:#F3D9C9"><span style="color:#d9531a">4.2 · What we build</span>Two production offers</div>
+      <div class="pill" style="border-color:#F3D9C9"><span style="color:#d9531a">4.3 · What we build</span>Assets &amp; the opportunity</div>
+      <div class="pill" style="border-color:#DBD5DF"><span style="color:#6a5e7a">5.1 · Risks</span>Commoditization</div>
+      <div class="pill" style="border-color:#DBD5DF"><span style="color:#6a5e7a">5.2 · Risks</span>Legal &amp; compliance</div>
+      <div class="pill" style="border-color:#DBD5DF"><span style="color:#6a5e7a">5.3 · Risks</span>Bias against AI</div>
+      <div class="pill" style="border-color:#DBD5DF"><span style="color:#6a5e7a">5.4 · Risks</span>The abundance trap</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#8a5a2a">6.1 · Value</span>Architecture is the moat</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#8a5a2a">6.2 · Value</span>Climb the value ladder</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#8a5a2a">6.3 · Value</span>Pricing: decouple time from value</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#8a5a2a">6.4 · Value</span>Productized packages (rung 2)</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#8a5a2a">6.5 · Value</span>Brand Engines &amp; stickiness</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#8a5a2a">6.6 · Value</span>Talent intelligence (moat)</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#8a5a2a">6.7 · Value</span>Recurring revenue (rung 3)</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#8a5a2a">6.8 · Value</span>Europe: compliance is product</div>
+      <div class="pill" style="border-color:#E6D8C8"><span style="color:#8a5a2a">6.9 · Value</span>A governed workflow</div>
+      <div class="pill" style="border-color:#E3D7C4"><span style="color:#B3471A">7.1 · Brand Production OS</span>The climb, rung by rung</div>
+      <div class="pill" style="border-color:#E3D7C4"><span style="color:#B3471A">7.2 · Brand Production OS</span>Project work → infrastructure</div>
+      <div class="pill" style="border-color:#E3D7C4"><span style="color:#B3471A">7.3 · Brand Production OS</span>Why it’s defensible (SaaS²)</div>
+      <div class="pill" style="border-color:#E3D7C4"><span style="color:#B3471A">7.4 · Brand Production OS</span>The value architecture</div>
+      <div class="pill" style="border-color:#E3D7C4"><span style="color:#B3471A">7.5 · Brand Production OS</span>The two-company flywheel</div>
+      <div class="pill" style="border-color:#D6DAE0"><span style="color:#3f5168">8.1 · The build</span>Three equal regions</div>
+      <div class="pill" style="border-color:#D6DAE0"><span style="color:#3f5168">8.2 · The build</span>A clean EU entity</div>
+      <div class="pill" style="border-color:#D6DAE0"><span style="color:#3f5168">8.3 · The build</span>Equal economics</div>
+      <div class="pill" style="border-color:#D6DAE0"><span style="color:#3f5168">8.4 · The build</span>The roadmap</div>
+    </div>
+  </div>
+
+  <!-- ============ CHAPTER 1 DIVIDER ============ -->
+  <div class="divider" id="ch1">
+    <div class="eyebrow"><span class="d">◆</span>Chapter 1</div>
+    <div class="ghost">01</div>
+    <h2>Why we do it.</h2>
+    <p>Brands run creative across fragmented silos while media has turned algorithmic — so the asset itself is now the only lever. AI lets us rebuild production as one flexible, data-driven, brand-safe system.</p>
+  </div>
+
+  <!-- C1 · 1 -->
+  <section>
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Why we do it</div>
+      <div class="ghost">1.1</div>
+      <h2>Creative runs across<br>fragmented silos.</h2>
+      <p class="sub">Brief, strategy, creative, production, versioning, delivery, media, optimisation, and performance each sit in a different silo. Nothing connects end to end, so context, quality, and learning leak at every handoff.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 230" role="img" aria-label="A nine-stage production chain broken at every handoff">
+          <defs><linearGradient id="boxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f2ede9"/></linearGradient></defs>
+          <text x="500" y="30" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="2" fill="#A69890">NINE DISCONNECTED SILOS · EIGHT BROKEN HANDOFFS</text>
+          <g font-size="11" font-weight="700" text-anchor="middle" fill="#524135">
+            <rect x="10"  y="66" width="92" height="56" rx="10" fill="url(#boxg)" stroke="#D5C4B6"/><text x="56"  y="100">Brief</text>
+            <rect x="121" y="66" width="92" height="56" rx="10" fill="url(#boxg)" stroke="#D5C4B6"/><text x="167" y="100">Strategy</text>
+            <rect x="232" y="66" width="92" height="56" rx="10" fill="url(#boxg)" stroke="#D5C4B6"/><text x="278" y="100">Creative</text>
+            <rect x="343" y="66" width="92" height="56" rx="10" fill="url(#boxg)" stroke="#D5C4B6"/><text x="389" y="100">Production</text>
+            <rect x="454" y="66" width="92" height="56" rx="10" fill="url(#boxg)" stroke="#D5C4B6"/><text x="500" y="100">Versioning</text>
+            <rect x="565" y="66" width="92" height="56" rx="10" fill="url(#boxg)" stroke="#D5C4B6"/><text x="611" y="100">Delivery</text>
+            <rect x="676" y="66" width="92" height="56" rx="10" fill="url(#boxg)" stroke="#D5C4B6"/><text x="722" y="100">Media</text>
+            <rect x="787" y="66" width="92" height="56" rx="10" fill="url(#boxg)" stroke="#D5C4B6"/><text x="833" y="100">Optimisation</text>
+            <rect x="898" y="66" width="92" height="56" rx="10" fill="url(#boxg)" stroke="#D5C4B6"/><text x="944" y="100">Performance</text>
+          </g>
+          <g stroke="#B3471A" stroke-width="2.6" stroke-linecap="round" fill="none">
+            <g><line x1="105" y1="94" x2="109" y2="94"/><line x1="114" y1="94" x2="118" y2="94"/><path d="M111.5 85 l-6 6 l6 4 l-6 6"/></g>
+            <g><line x1="216" y1="94" x2="220" y2="94"/><line x1="225" y1="94" x2="229" y2="94"/><path d="M222.5 85 l-6 6 l6 4 l-6 6"/></g>
+            <g><line x1="327" y1="94" x2="331" y2="94"/><line x1="336" y1="94" x2="340" y2="94"/><path d="M333.5 85 l-6 6 l6 4 l-6 6"/></g>
+            <g><line x1="438" y1="94" x2="442" y2="94"/><line x1="447" y1="94" x2="451" y2="94"/><path d="M444.5 85 l-6 6 l6 4 l-6 6"/></g>
+            <g><line x1="549" y1="94" x2="553" y2="94"/><line x1="558" y1="94" x2="562" y2="94"/><path d="M555.5 85 l-6 6 l6 4 l-6 6"/></g>
+            <g><line x1="660" y1="94" x2="664" y2="94"/><line x1="669" y1="94" x2="673" y2="94"/><path d="M666.5 85 l-6 6 l6 4 l-6 6"/></g>
+            <g><line x1="771" y1="94" x2="775" y2="94"/><line x1="780" y1="94" x2="784" y2="94"/><path d="M777.5 85 l-6 6 l6 4 l-6 6"/></g>
+            <g><line x1="882" y1="94" x2="886" y2="94"/><line x1="891" y1="94" x2="895" y2="94"/><path d="M888.5 85 l-6 6 l6 4 l-6 6"/></g>
+          </g>
+          <g fill="#B3471A" opacity="0.5">
+            <circle cx="111.5" cy="142" r="3"/><circle cx="111.5" cy="156" r="2.2"/><circle cx="222.5" cy="142" r="3"/><circle cx="222.5" cy="156" r="2.2"/><circle cx="333.5" cy="142" r="3"/><circle cx="333.5" cy="156" r="2.2"/><circle cx="444.5" cy="142" r="3"/><circle cx="444.5" cy="156" r="2.2"/><circle cx="555.5" cy="142" r="3"/><circle cx="555.5" cy="156" r="2.2"/><circle cx="666.5" cy="142" r="3"/><circle cx="666.5" cy="156" r="2.2"/><circle cx="777.5" cy="142" r="3"/><circle cx="777.5" cy="156" r="2.2"/><circle cx="888.5" cy="142" r="3"/><circle cx="888.5" cy="156" r="2.2"/>
+          </g>
+          <text x="500" y="200" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B3471A">Context · quality · learning leak at every gap</text>
+        </svg>
+      </div>
+      <div class="label">The fragmentation brands live with today</div>
+      <div class="chips">
+        <span class="chip">Disconnected briefs</span><span class="chip">Disconnected talent</span><span class="chip">Disconnected production partners</span><span class="chip">Disconnected approval flows</span><span class="chip">Disconnected delivery</span><span class="chip">Disconnected performance learning</span>
+      </div>
+      <p class="cap">The chain never connects end to end. What strategy intends rarely survives to delivery, and what performance teaches never flows back to the brief.</p>
+    </div>
+  </section>
+
+  <!-- C1 · 2 -->
+  <section>
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Why we do it</div>
+      <div class="ghost">1.2</div>
+      <h2>Media has become<br>mostly algorithmic.</h2>
+      <p class="sub">Platforms continuously test, rank, and optimise assets by resonance — promoting what performs and burying the rest. The quality, timing, and resonance of the asset is the only lever, and even good creative has a shelf life of about two weeks.</p>
+    </div>
+    <div class="content">
+      <div class="label">The platforms that now judge creative</div>
+      <div class="chips">
+        <span class="chip">Meta</span><span class="chip">YouTube</span><span class="chip">LinkedIn</span><span class="chip">TikTok</span><span class="chip">Google</span><span class="chip">Retail media</span>
+      </div>
+      <div class="viz" style="margin-top:18px">
+        <svg viewBox="0 0 1000 360" role="img" aria-label="Variations enter an algorithm; few promoted, most buried">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A69890"/></marker></defs>
+          <text x="500" y="22" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="2" fill="#A69890">MANY VARIATIONS IN</text>
+          <g fill="#F7E2CD" stroke="#E7AD81">
+            <rect x="120" y="38" width="44" height="30" rx="5"/><rect x="190" y="38" width="44" height="30" rx="5"/><rect x="260" y="38" width="44" height="30" rx="5"/><rect x="330" y="38" width="44" height="30" rx="5"/><rect x="400" y="38" width="44" height="30" rx="5"/><rect x="470" y="38" width="44" height="30" rx="5"/><rect x="540" y="38" width="44" height="30" rx="5"/><rect x="610" y="38" width="44" height="30" rx="5"/><rect x="680" y="38" width="44" height="30" rx="5"/><rect x="750" y="38" width="44" height="30" rx="5"/><rect x="820" y="38" width="44" height="30" rx="5"/>
+          </g>
+          <path d="M120 88 L880 88 L660 148 L340 148 Z" fill="#FF6623" opacity="0.10"/>
+          <rect x="300" y="148" width="400" height="56" rx="12" fill="#524135"/>
+          <text x="500" y="174" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">THE ALGORITHM</text>
+          <text x="500" y="193" text-anchor="middle" fill="#E7AD81" font-size="11.5" font-weight="600" letter-spacing="1.5">TEST · RANK · OPTIMISE</text>
+          <line x1="430" y1="204" x2="300" y2="248" stroke="#A69890" stroke-width="2" marker-end="url(#ar)"/>
+          <line x1="570" y1="204" x2="700" y2="248" stroke="#A69890" stroke-width="2" marker-end="url(#ar)"/>
+          <text x="270" y="244" text-anchor="middle" font-size="12" font-weight="800" fill="#B3471A">PROMOTED</text>
+          <g fill="#FF6623" stroke="#B3471A"><rect x="190" y="256" width="60" height="44" rx="7"/><rect x="262" y="250" width="60" height="50" rx="7"/></g>
+          <text x="256" y="322" text-anchor="middle" font-size="12" fill="#B3471A" font-weight="600">win delivery &amp; spend</text>
+          <text x="730" y="244" text-anchor="middle" font-size="12" font-weight="800" fill="#A69890">BURIED</text>
+          <g fill="#D9CFC9" stroke="#A69890"><rect x="620" y="260" width="34" height="22" rx="4"/><rect x="662" y="270" width="34" height="22" rx="4"/><rect x="704" y="282" width="34" height="22" rx="4"/><rect x="746" y="294" width="34" height="22" rx="4"/><rect x="788" y="308" width="34" height="22" rx="4"/><rect x="640" y="298" width="34" height="22" rx="4"/><rect x="700" y="316" width="34" height="22" rx="4"/></g>
+          <text x="730" y="354" text-anchor="middle" font-size="12" fill="#A69890" font-weight="600">starved of reach</text>
+        </svg>
+      </div>
+      <div class="viz">
+        <svg viewBox="0 0 1000 180" role="img" aria-label="Asset performance decays to near zero by about two weeks">
+          <text x="40" y="28" font-size="12" font-weight="700" letter-spacing="2" fill="#A69890">ASSET SHELF LIFE</text>
+          <line x1="60" y1="140" x2="940" y2="140" stroke="#D5C4B6" stroke-width="1.5"/>
+          <line x1="60" y1="40" x2="60" y2="140" stroke="#D5C4B6" stroke-width="1.5"/>
+          <text x="50" y="50" text-anchor="end" font-size="10.5" fill="#A69890">perf.</text>
+          <rect x="560" y="40" width="380" height="100" fill="#A69890" opacity="0.16"/>
+          <path d="M60 120 C 110 60, 150 50, 210 54 C 320 62, 430 110, 560 130 C 650 140, 760 142, 940 142" fill="none" stroke="#FF6623" stroke-width="3.5"/>
+          <line x1="560" y1="40" x2="560" y2="140" stroke="#B3471A" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="560" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#B3471A">≈ 2 weeks</text>
+          <text x="210" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#B3471A">launch peak</text>
+          <text x="750" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#A69890">fatigue · diminishing reach</text>
+          <text x="80" y="158" font-size="10.5" fill="#A69890">day 0</text>
+        </svg>
+      </div>
+      <div class="pull orange">
+        <div class="k">The consequence</div>
+        <div class="v">Quality, timing, and resonance are the only lever — and they expire fast. You have to produce fresh, constantly.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C1 · 3 -->
+  <section>
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Why we do it</div>
+      <div class="ghost">1.3</div>
+      <h2>That's an architectural<br>problem old models can't solve.</h2>
+      <p class="sub">Feeding algorithmic media means one concept can no longer be one asset. It must explode into formats, personalisation, and performance-driven variations — fast and on-brand. Linear, siloed production simply isn't built for that shape of demand.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 380" role="img" aria-label="One idea multiplies into formats, personalisation and variations">
+          <g stroke="#E7AD81" stroke-width="2" fill="none">
+            <path d="M150 190 C 240 190, 250 80, 340 80"/><path d="M150 190 C 240 190, 250 190, 340 190"/><path d="M150 190 C 240 190, 250 300, 340 300"/>
+            <path d="M430 80 C 500 80, 510 50, 580 50"/><path d="M430 80 C 500 80, 510 80, 580 80"/><path d="M430 80 C 500 80, 510 110, 580 110"/>
+            <path d="M430 190 C 500 190, 510 160, 580 160"/><path d="M430 190 C 500 190, 510 190, 580 190"/><path d="M430 190 C 500 190, 510 220, 580 220"/>
+            <path d="M430 300 C 500 300, 510 270, 580 270"/><path d="M430 300 C 500 300, 510 300, 580 300"/><path d="M430 300 C 500 300, 510 330, 580 330"/>
+          </g>
+          <circle cx="110" cy="190" r="40" fill="#524135"/>
+          <text x="110" y="186" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">1</text>
+          <text x="110" y="206" text-anchor="middle" fill="#E7AD81" font-size="10" font-weight="600">IDEA</text>
+          <g font-size="12" font-weight="700" text-anchor="middle">
+            <rect x="340" y="62" width="90" height="36" rx="8" fill="#FFD7C2" stroke="#FF8C57"/><text x="385" y="85" fill="#B3471A">Video</text>
+            <rect x="340" y="172" width="90" height="36" rx="8" fill="#FFD7C2" stroke="#FF8C57"/><text x="385" y="195" fill="#B3471A">Social</text>
+            <rect x="340" y="282" width="90" height="36" rx="8" fill="#FFD7C2" stroke="#FF8C57"/><text x="385" y="305" fill="#B3471A">Display</text>
+          </g>
+          <text x="385" y="44" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1" fill="#A69890">× FORMATS</text>
+          <g fill="#FF6623"><circle cx="592" cy="50" r="9"/><circle cx="592" cy="80" r="9"/><circle cx="592" cy="110" r="9"/><circle cx="592" cy="160" r="9"/><circle cx="592" cy="190" r="9"/><circle cx="592" cy="220" r="9"/><circle cx="592" cy="270" r="9"/><circle cx="592" cy="300" r="9"/><circle cx="592" cy="330" r="9"/></g>
+          <text x="592" y="22" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1" fill="#A69890">× PERSONALISATION</text>
+          <line x1="601" y1="190" x2="700" y2="190" stroke="#EADFD2" stroke-width="1.5"/>
+          <text x="803" y="22" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1" fill="#A69890">× VARIATIONS</text>
+          <g fill="#FF6623">
+            <rect x="712" y="40" width="14" height="14" rx="2"/><rect x="732" y="40" width="14" height="14" rx="2"/><rect x="752" y="40" width="14" height="14" rx="2"/><rect x="772" y="40" width="14" height="14" rx="2"/><rect x="792" y="40" width="14" height="14" rx="2"/><rect x="812" y="40" width="14" height="14" rx="2"/><rect x="832" y="40" width="14" height="14" rx="2"/><rect x="852" y="40" width="14" height="14" rx="2"/><rect x="872" y="40" width="14" height="14" rx="2"/><rect x="892" y="40" width="14" height="14" rx="2"/>
+            <rect x="712" y="74" width="14" height="14" rx="2"/><rect x="732" y="74" width="14" height="14" rx="2"/><rect x="752" y="74" width="14" height="14" rx="2"/><rect x="772" y="74" width="14" height="14" rx="2"/><rect x="792" y="74" width="14" height="14" rx="2"/><rect x="812" y="74" width="14" height="14" rx="2"/><rect x="832" y="74" width="14" height="14" rx="2"/><rect x="852" y="74" width="14" height="14" rx="2"/><rect x="872" y="74" width="14" height="14" rx="2"/><rect x="892" y="74" width="14" height="14" rx="2"/>
+            <rect x="712" y="108" width="14" height="14" rx="2"/><rect x="732" y="108" width="14" height="14" rx="2"/><rect x="752" y="108" width="14" height="14" rx="2"/><rect x="772" y="108" width="14" height="14" rx="2"/><rect x="792" y="108" width="14" height="14" rx="2"/><rect x="812" y="108" width="14" height="14" rx="2"/><rect x="832" y="108" width="14" height="14" rx="2"/><rect x="852" y="108" width="14" height="14" rx="2"/><rect x="872" y="108" width="14" height="14" rx="2"/><rect x="892" y="108" width="14" height="14" rx="2"/>
+            <rect x="712" y="142" width="14" height="14" rx="2"/><rect x="732" y="142" width="14" height="14" rx="2"/><rect x="752" y="142" width="14" height="14" rx="2"/><rect x="772" y="142" width="14" height="14" rx="2"/><rect x="792" y="142" width="14" height="14" rx="2"/><rect x="812" y="142" width="14" height="14" rx="2"/><rect x="832" y="142" width="14" height="14" rx="2"/><rect x="852" y="142" width="14" height="14" rx="2"/><rect x="872" y="142" width="14" height="14" rx="2"/><rect x="892" y="142" width="14" height="14" rx="2"/>
+            <rect x="712" y="176" width="14" height="14" rx="2"/><rect x="732" y="176" width="14" height="14" rx="2"/><rect x="752" y="176" width="14" height="14" rx="2"/><rect x="772" y="176" width="14" height="14" rx="2"/><rect x="792" y="176" width="14" height="14" rx="2"/><rect x="812" y="176" width="14" height="14" rx="2"/><rect x="832" y="176" width="14" height="14" rx="2"/><rect x="852" y="176" width="14" height="14" rx="2"/><rect x="872" y="176" width="14" height="14" rx="2"/><rect x="892" y="176" width="14" height="14" rx="2"/>
+            <rect x="712" y="210" width="14" height="14" rx="2"/><rect x="732" y="210" width="14" height="14" rx="2"/><rect x="752" y="210" width="14" height="14" rx="2"/><rect x="772" y="210" width="14" height="14" rx="2"/><rect x="792" y="210" width="14" height="14" rx="2"/><rect x="812" y="210" width="14" height="14" rx="2"/><rect x="832" y="210" width="14" height="14" rx="2"/><rect x="852" y="210" width="14" height="14" rx="2"/><rect x="872" y="210" width="14" height="14" rx="2"/><rect x="892" y="210" width="14" height="14" rx="2"/>
+            <rect x="712" y="244" width="14" height="14" rx="2"/><rect x="732" y="244" width="14" height="14" rx="2"/><rect x="752" y="244" width="14" height="14" rx="2"/><rect x="772" y="244" width="14" height="14" rx="2"/><rect x="792" y="244" width="14" height="14" rx="2"/><rect x="812" y="244" width="14" height="14" rx="2"/><rect x="832" y="244" width="14" height="14" rx="2"/><rect x="852" y="244" width="14" height="14" rx="2"/><rect x="872" y="244" width="14" height="14" rx="2"/><rect x="892" y="244" width="14" height="14" rx="2"/>
+            <rect x="712" y="278" width="14" height="14" rx="2"/><rect x="732" y="278" width="14" height="14" rx="2"/><rect x="752" y="278" width="14" height="14" rx="2"/><rect x="772" y="278" width="14" height="14" rx="2"/><rect x="792" y="278" width="14" height="14" rx="2"/><rect x="812" y="278" width="14" height="14" rx="2"/><rect x="832" y="278" width="14" height="14" rx="2"/><rect x="852" y="278" width="14" height="14" rx="2"/><rect x="872" y="278" width="14" height="14" rx="2"/><rect x="892" y="278" width="14" height="14" rx="2"/>
+            <rect x="712" y="312" width="14" height="14" rx="2"/><rect x="732" y="312" width="14" height="14" rx="2"/><rect x="752" y="312" width="14" height="14" rx="2"/><rect x="772" y="312" width="14" height="14" rx="2"/><rect x="792" y="312" width="14" height="14" rx="2"/><rect x="812" y="312" width="14" height="14" rx="2"/><rect x="832" y="312" width="14" height="14" rx="2"/><rect x="852" y="312" width="14" height="14" rx="2"/><rect x="872" y="312" width="14" height="14" rx="2"/><rect x="892" y="312" width="14" height="14" rx="2"/>
+          </g>
+          <text x="803" y="352" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B3471A">hundreds of brand-safe assets</text>
+        </svg>
+      </div>
+      <div class="label">The seven pressures driving traction</div>
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>More formats</h4><p>Every placement, ratio, and channel.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>More audience relevance</h4><p>The right message for each segment.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>More variation</h4><p>Enough to feed the test machine.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>More personalisation</h4><p>Tailored at the level of the viewer.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>More brand control</h4><p>On-brand across all of the above.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C1 · 4 -->
+  <section>
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Why we do it</div>
+      <div class="ghost">1.4</div>
+      <h2>AI creative production<br>is a game-changer.</h2>
+      <p class="sub">AI rewrites the economics of creative, production, versioning, and delivery — transforming the process from slow, expensive, and rigid into a highly flexible, data-driven operation. And every result feeds the next brief, so the system compounds.</p>
+    </div>
+    <div class="content">
+      <div class="trans">
+        <div class="from"><div class="lab">✕ The old way</div><div class="words">Slow · Expensive · Rigid</div></div>
+        <div class="ar">→</div>
+        <div class="to"><div class="lab">✓ The new way</div><div class="words">Flexible · Data-driven</div></div>
+      </div>
+      <div class="ben">
+        <div class="bcard"><span class="bl">A</span><h4>Slashes time-to-market</h4><p>Ideas reach live media in a fraction of the time.</p></div>
+        <div class="bcard"><span class="bl">B</span><h4>Better results, same budget</h4><p>Much stronger execution from the spend you already have.</p></div>
+        <div class="bcard"><span class="bl">C</span><h4>Generate, adapt &amp; test at scale</h4><p>Rapidly produce and trial content — taking the guessing out.</p></div>
+        <div class="bcard"><span class="bl">D</span><h4>Hyper-personalisation (relevance)</h4><p>Tailored to each audience, at scale.</p></div>
+        <div class="bcard"><span class="bl">E</span><h4>Elevates ideas</h4><p>The ceiling is less rigid, so ambition goes further.</p></div>
+        <div class="bcard"><span class="bl">F</span><h4>Greater control &amp; learning</h4><p>Govern the brand and compound what every result teaches.</p></div>
+      </div>
+      <div class="viz" style="margin-top:18px">
+        <svg viewBox="0 0 560 520" role="img" aria-label="A continuous flywheel: create, test, version, govern, learn" style="max-width:520px;margin:0 auto">
+          <defs>
+            <marker id="fa" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#524135"/></marker>
+            <marker id="fah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FF6623"/></marker>
+          </defs>
+          <circle cx="280" cy="260" r="180" fill="none" stroke="#D9CFC9" stroke-width="2"/>
+          <g fill="none" stroke="#524135" stroke-width="3">
+            <path d="M330 87 A 180 180 0 0 1 429 159" marker-end="url(#fa)"/>
+            <path d="M460 254 A 180 180 0 0 1 422 371" marker-end="url(#fa)"/>
+            <path d="M342 429 A 180 180 0 0 1 218 429" marker-end="url(#fa)"/>
+            <path d="M138 371 A 180 180 0 0 1 100 266" marker-end="url(#fa)"/>
+          </g>
+          <path d="M131 159 A 180 180 0 0 1 230 87" fill="none" stroke="#FF6623" stroke-width="4" marker-end="url(#fah)"/>
+          <circle cx="280" cy="260" r="74" fill="#1E1915"/>
+          <text x="280" y="252" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">CONTINUOUS</text>
+          <text x="280" y="272" text-anchor="middle" fill="#E7AD81" font-size="11" font-weight="600">it compounds</text>
+          <g text-anchor="middle">
+            <circle cx="280" cy="80" r="46" fill="#F2EDE9" stroke="#524135" stroke-width="2"/><text x="280" y="80" font-size="14" font-weight="800" fill="#524135">Create</text>
+            <circle cx="451" cy="204" r="46" fill="#F2EDE9" stroke="#524135" stroke-width="2"/><text x="451" y="204" font-size="14" font-weight="800" fill="#524135">Test</text>
+            <circle cx="386" cy="406" r="46" fill="#F2EDE9" stroke="#524135" stroke-width="2"/><text x="386" y="406" font-size="13" font-weight="800" fill="#524135">Version</text>
+            <circle cx="174" cy="406" r="46" fill="#F2EDE9" stroke="#524135" stroke-width="2"/><text x="174" y="406" font-size="13" font-weight="800" fill="#524135">Govern</text>
+            <circle cx="109" cy="204" r="46" fill="#FFD7C2" stroke="#FF6623" stroke-width="2.5"/><text x="109" y="204" font-size="14" font-weight="800" fill="#B3471A">Learn</text>
+          </g>
+          <text x="280" y="505" text-anchor="middle" font-size="12" font-weight="800" fill="#B3471A">learning feeds the next brief</text>
+        </svg>
+      </div>
+      <p class="cap"><b>The opportunity isn't cheaper assets.</b> It's a production system that can create, test, version, govern, and learn — continuously.</p>
+    </div>
+  </section>
+
+  <!-- C1 · 5 -->
+  <section>
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Why we do it</div>
+      <div class="ghost">1.5</div>
+      <h2>MC&amp;V is an AI creative<br>production platform.</h2>
+      <p class="sub">It takes the disconnected pieces brands wrestle with today and turns them into one governed, learning system — built around premium, specialised, emotionally distinctive hero work at the centre.</p>
+    </div>
+    <div class="content">
+      <div class="pull orange">
+        <div class="k">The defining idea</div>
+        <div class="v">MC&amp;V turns fragmentation into system — with <em>premium, specialised, strategically differentiated hero work</em> at the centre.</div>
+      </div>
+      <div class="viz" style="margin-top:22px">
+        <svg viewBox="0 0 1000 280" role="img" aria-label="MC&amp;V converts fragmented production into an organised system">
+          <defs><marker id="ba" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FF6623"/></marker></defs>
+          <text x="150" y="28" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1" fill="#B3471A">FRAGMENTED TODAY</text>
+          <g fill="#EAD9CB" stroke="#C4875A">
+            <rect x="40" y="56" width="34" height="24" rx="4" transform="rotate(-12 57 68)"/><rect x="120" y="48" width="34" height="24" rx="4" transform="rotate(8 137 60)"/><rect x="220" y="74" width="34" height="24" rx="4" transform="rotate(-6 237 86)"/><rect x="70" y="116" width="34" height="24" rx="4" transform="rotate(14 87 128)"/><rect x="170" y="126" width="34" height="24" rx="4" transform="rotate(-10 187 138)"/><rect x="250" y="146" width="34" height="24" rx="4" transform="rotate(6 267 158)"/><rect x="50" y="186" width="34" height="24" rx="4" transform="rotate(-9 67 198)"/><rect x="140" y="201" width="34" height="24" rx="4" transform="rotate(11 157 213)"/><rect x="230" y="211" width="34" height="24" rx="4" transform="rotate(-5 247 223)"/>
+          </g>
+          <line x1="305" y1="146" x2="395" y2="146" stroke="#FF6623" stroke-width="3" marker-end="url(#ba)"/>
+          <rect x="400" y="82" width="200" height="128" rx="16" fill="#1E1915"/>
+          <text x="500" y="134" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">MC&amp;V</text>
+          <text x="500" y="158" text-anchor="middle" fill="#E7AD81" font-size="11" font-weight="600">AI-native creative</text>
+          <text x="500" y="174" text-anchor="middle" fill="#E7AD81" font-size="11" font-weight="600">production platform</text>
+          <line x1="605" y1="146" x2="695" y2="146" stroke="#FF6623" stroke-width="3" marker-end="url(#ba)"/>
+          <text x="850" y="28" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1" fill="#B3471A">INTELLIGENT SYSTEM</text>
+          <g fill="#FF6623" stroke="#B3471A">
+            <rect x="720" y="56" width="34" height="24" rx="4"/><rect x="764" y="56" width="34" height="24" rx="4"/><rect x="808" y="56" width="34" height="24" rx="4"/><rect x="852" y="56" width="34" height="24" rx="4"/><rect x="896" y="56" width="34" height="24" rx="4"/>
+            <rect x="720" y="92" width="34" height="24" rx="4"/><rect x="764" y="92" width="34" height="24" rx="4"/><rect x="808" y="92" width="34" height="24" rx="4"/><rect x="852" y="92" width="34" height="24" rx="4"/><rect x="896" y="92" width="34" height="24" rx="4"/>
+            <rect x="720" y="128" width="34" height="24" rx="4"/><rect x="764" y="128" width="34" height="24" rx="4"/><rect x="808" y="128" width="34" height="24" rx="4"/><rect x="852" y="128" width="34" height="24" rx="4"/><rect x="896" y="128" width="34" height="24" rx="4"/>
+            <rect x="720" y="164" width="34" height="24" rx="4"/><rect x="764" y="164" width="34" height="24" rx="4"/><rect x="808" y="164" width="34" height="24" rx="4"/><rect x="852" y="164" width="34" height="24" rx="4"/><rect x="896" y="164" width="34" height="24" rx="4"/>
+          </g>
+          <text x="825" y="210" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B3471A">scalable · brand-safe · always learning</text>
+        </svg>
+      </div>
+      <div class="pull ink">
+        <div class="k">At the centre — the work</div>
+        <div class="v">The ability to deliver beautiful, emotionally distinctive work will shine like never before. <em>That's where we play.</em> And we build the systems around that work.</div>
+      </div>
+      <div class="pos">
+        <div class="pcol pno"><div class="ptag">✕ Not positioned as</div><p>A cheaper production vendor.</p></div>
+        <div class="pcol pyes"><div class="ptag">✓ Positioned as</div><p>An <strong>AI-native creative production platform</strong> that turns fragmented content production into intelligent, scalable, brand-safe creative systems — built around premium hero work.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 2 DIVIDER ============ -->
+  <div class="divider div2" id="ch2">
+    <div class="eyebrow"><span class="d">◆</span>Chapter 2</div>
+    <div class="ghost">02</div>
+    <h2>Why AI.</h2>
+    <p>AI is a superpower in the hands of the right people. As engines improve, the floor for "good enough" gets lower and cheaper — but exceptional work still belongs to people. This chapter shows where craft moves to, not whether it survives.</p>
+  </div>
+
+  <!-- C2 · 1 -->
+  <section class="c2">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Why AI</div>
+      <div class="ghost">2.1</div>
+      <h2>AI is a superpower in<br>the hands of the right people.</h2>
+      <p class="sub">The engines are extraordinary — but they amplify whoever holds them. In the hands of people with intent and taste, AI becomes a multiplier for exceptional, specific work.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 210" role="img" aria-label="AI engines times the right people equals exceptional work">
+          <rect x="40" y="50" width="250" height="112" rx="14" fill="#524135"/>
+          <text x="165" y="100" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">AI ENGINES</text>
+          <text x="165" y="126" text-anchor="middle" fill="#E7AD81" font-size="12.5" font-weight="600">generate at scale</text>
+          <text x="320" y="115" text-anchor="middle" fill="#B3471A" font-size="34" font-weight="800">×</text>
+          <rect x="352" y="50" width="270" height="112" rx="14" fill="#FF6623"/>
+          <text x="487" y="96" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">THE RIGHT PEOPLE</text>
+          <text x="487" y="122" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="600" opacity=".95">intent · taste · judgment</text>
+          <text x="652" y="115" text-anchor="middle" fill="#B3471A" font-size="34" font-weight="800">=</text>
+          <rect x="686" y="50" width="274" height="112" rx="14" fill="#1E1915"/>
+          <text x="823" y="96" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">EXCEPTIONAL WORK</text>
+          <text x="823" y="122" text-anchor="middle" fill="#E7AD81" font-size="12.5" font-weight="600">specific, not generic</text>
+        </svg>
+      </div>
+      <p class="cap">The engine is the same for everyone. The difference is the hand on it.</p>
+    </div>
+  </section>
+
+  <!-- C2 · 2 -->
+  <section class="c2">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Why AI</div>
+      <div class="ghost">2.2</div>
+      <h2>The floor rises. The ceiling still<br>needs exceptional thinkers and makers.</h2>
+      <p class="sub">As the engines improve, average output improves — the floor for "good enough" creative gets lower and cheaper. But the gap to exceptional doesn't close on its own. People close it.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 380" role="img" aria-label="The good-enough floor rises over time while the exceptional ceiling stays high, leaving a gap closed by human craft">
+          <defs><marker id="xa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A69890"/></marker></defs>
+          <line x1="70" y1="60" x2="70" y2="320" stroke="#D5C4B6" stroke-width="1.5"/>
+          <line x1="70" y1="320" x2="950" y2="320" stroke="#D5C4B6" stroke-width="1.5" marker-end="url(#xa)"/>
+          <text x="60" y="74" text-anchor="end" font-size="10.5" fill="#A69890">exceptional</text>
+          <text x="60" y="312" text-anchor="end" font-size="10.5" fill="#A69890">generic</text>
+          <text x="510" y="352" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A69890">AI engines improve →</text>
+          <path d="M70 300 C 320 286, 540 232, 940 178 L940 320 L70 320 Z" fill="#F7E2CD"/>
+          <path d="M70 300 C 320 286, 540 232, 940 178" fill="none" stroke="#C4875A" stroke-width="3"/>
+          <text x="120" y="310" font-size="12" font-weight="800" fill="#B3471A">‘Good enough’ floor rises — cheaper &amp; faster</text>
+          <line x1="70" y1="92" x2="940" y2="92" stroke="#524135" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <text x="78" y="84" font-size="12" font-weight="800" fill="#524135">EXCEPTIONAL CEILING — beautiful, emotionally distinctive work</text>
+          <line x1="905" y1="96" x2="905" y2="174" stroke="#FF6623" stroke-width="2.5"/>
+          <line x1="899" y1="96" x2="911" y2="96" stroke="#FF6623" stroke-width="2.5"/>
+          <line x1="899" y1="174" x2="911" y2="174" stroke="#FF6623" stroke-width="2.5"/>
+          <rect x="612" y="118" width="250" height="34" rx="8" fill="#FF6623"/>
+          <text x="737" y="140" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">where human craft lives</text>
+          <line x1="862" y1="135" x2="900" y2="135" stroke="#FF6623" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <p class="cap"><b>Commoditisation is real, but partial.</b> AI floods the market with competent, generic work — which makes genuinely exceptional, <b>beautiful, emotionally distinctive work</b> rarer and more valuable, not less.</p>
+    </div>
+  </section>
+
+  <!-- C2 · 3 -->
+  <section class="c2">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Why AI</div>
+      <div class="ghost">2.3</div>
+      <h2>Good work = a great vision +<br>craftsmanship + technical knowhow + patience.</h2>
+      <p class="sub">Creating extraordinary work in AI is hard. It requires more skill, rather than less.</p>
+    </div>
+    <div class="content">
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>Intent</h4><p>A reason for every choice.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Taste</h4><p>Knowing what's actually good.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Storytelling</h4><p>Structure that carries meaning.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Technical judgment</h4><p>What to trust, what to fix.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Cultural understanding</h4><p>Reading the moment and audience.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Human curation</h4><p>Choosing the few that matter.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Final editorial discretion</h4><p>The final yes or no.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Making it feel specific</h4><p>Particular, never templated.</p></div>
+      </div>
+      <div class="pull">
+        <div class="k">What craft really is</div>
+        <div class="v">Craft has tension. It generates feeling. It makes the work specific rather than generic.</div>
+        <div class="q">"Great work has never been defined by the tools. It's defined by creative vision, soul, story and craft."<cite>— Marie-Celine Merret, MC&amp;V</cite></div>
+      </div>
+      <div class="label">In commercial work, that feeling must still serve:</div>
+      <div class="chips">
+        <span class="chip">The brief</span><span class="chip">The product</span><span class="chip">The message</span><span class="chip">The audience</span><span class="chip">The brand</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- C2 · 4 -->
+  <section class="c2">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Why AI</div>
+      <div class="ghost">2.4</div>
+      <h2>AI changes<br>where craft lives.</h2>
+      <p class="sub">Craft relocates from traditional execution to include a new set of tools and disciplines — but the idea stays in charge.</p>
+    </div>
+    <div class="content">
+      <div class="trans">
+        <div class="from"><div class="lab">✕ Old craft lived in</div><div class="words">A siloed relay — the baton passed department to department</div></div>
+        <div class="ar">→</div>
+        <div class="to"><div class="lab">✓ New craft lives in</div><div class="words">Direction, curation &amp; taste</div></div>
+      </div>
+      <div class="label">The new craft is the combination of:</div>
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>Creative direction</h4><p>Setting the vision the machine serves.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Synthography</h4><p>Composing with synthetic imagery.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Prompting</h4><p>Translating intent into instruction.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Tool fluency</h4><p>Knowing the stack and its limits.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Pipeline design</h4><p>Engineering a repeatable system.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>VFX-style iteration</h4><p>Refining shot by shot, pass by pass.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Post-production taste</h4><p>The finish that makes it premium.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Brand governance</h4><p>Keeping every output on-brand.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Human-in-the-lead judgment</h4><p>People deciding, start to finish.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Production discipline</h4><p>Scope, continuity, QC and delivery held together as one system.</p></div>
+      </div>
+      <div class="pull">
+        <div class="k">Mind the operator trap</div>
+        <div class="v">These are skills in service of the idea — not a checklist of tools to master. <em>Vision sits above the toolset.</em></div>
+        <div class="q">"The biggest danger isn't AI replacing creatives. It's creatives becoming so distracted by the tools that they lose focus on the thing that matters most: the idea."<cite>— Marie-Celine Merret, MC&amp;V</cite></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C2 · 5 (process changes) -->
+  <section class="c2">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Why AI</div>
+      <div class="ghost">2.5</div>
+      <h2>This means the<br>process changes.</h2>
+      <p class="sub">The work shifts to the ends — strategy (planning what to point AI at) and judgement (deciding what ships). AI eats the middle, execution, so the value moves to <b style="color:#fff">plan</b> and <b style="color:#fff">check</b>.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 360" role="img" aria-label="Before and after: pre-AI work concentrates in execution; with AI work shifts to strategy (plan) and judgement (check) while execution is eaten">
+          <text x="250" y="32" text-anchor="middle" font-size="13" font-weight="900" fill="#7A6557">PRE-AI</text>
+          <text x="250" y="50" text-anchor="middle" font-size="10.5" fill="#A69890">the work sits in the middle</text>
+          <line x1="60" y1="300" x2="440" y2="300" stroke="#D5C4B6" stroke-width="1.5"/>
+          <rect x="95" y="210" width="70" height="90" rx="3" fill="#C4875A"/>
+          <rect x="215" y="100" width="70" height="200" rx="3" fill="#FF6623"/>
+          <rect x="335" y="210" width="70" height="90" rx="3" fill="#C4875A"/>
+          <text x="130" y="320" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7A6557">Strategy</text>
+          <text x="250" y="320" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B3471A">Execution</text>
+          <text x="370" y="320" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7A6557">Judgement</text>
+          <text x="130" y="337" text-anchor="middle" font-size="9.5" fill="#A69890">plan</text>
+          <text x="250" y="337" text-anchor="middle" font-size="9.5" fill="#A69890">make</text>
+          <text x="370" y="337" text-anchor="middle" font-size="9.5" fill="#A69890">check</text>
+          <line x1="500" y1="40" x2="500" y2="332" stroke="#E3D7C4" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="750" y="32" text-anchor="middle" font-size="13" font-weight="900" fill="#B3471A">WITH AI</text>
+          <text x="750" y="50" text-anchor="middle" font-size="10.5" fill="#A69890">the work moves to plan &amp; check</text>
+          <line x1="560" y1="300" x2="940" y2="300" stroke="#D5C4B6" stroke-width="1.5"/>
+          <rect x="595" y="100" width="70" height="200" rx="3" fill="#FF6623"/>
+          <rect x="715" y="276" width="70" height="24" rx="3" fill="#A69890"/>
+          <rect x="835" y="100" width="70" height="200" rx="3" fill="#FF6623"/>
+          <text x="630" y="320" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B3471A">Strategy</text>
+          <text x="750" y="320" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7A6557">Execution</text>
+          <text x="870" y="320" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B3471A">Judgement</text>
+          <text x="630" y="337" text-anchor="middle" font-size="9.5" fill="#A69890">plan</text>
+          <text x="750" y="337" text-anchor="middle" font-size="9.5" fill="#A69890">make</text>
+          <text x="870" y="337" text-anchor="middle" font-size="9.5" fill="#A69890">check</text>
+          <text x="750" y="250" text-anchor="middle" font-size="11" font-weight="900" fill="#B3471A">AI eats the middle</text>
+        </svg>
+      </div>
+      <div class="pull">
+        <div class="k">Why the lead matters most</div>
+        <div class="v">This is why the EP-as-architect matters most — someone who can run direction, control, iteration, and taste as one system. Finding EPs who operate at that level may prove harder than finding AI creatives.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C2 · 6 (summary) -->
+  <section class="c2">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Why AI</div>
+      <div class="ghost">2.6</div>
+      <h2>The machine generates.<br>Humans lead.</h2>
+      <p class="sub">Generation is the easy part. Commercial production still needs direction, control, iteration, and taste layered on top — with people in the lead at every level.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 320" role="img" aria-label="The machine generates raw output at scale; humans apply direction, control, iteration and taste to produce finished, on-brand work">
+          <defs><marker id="m25" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B3471A"/></marker></defs>
+          <text x="500" y="28" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5" fill="#A69890">GENERATION IS STEP ONE — HUMANS TURN IT INTO FINISHED WORK</text>
+          <!-- machine -->
+          <text x="165" y="74" text-anchor="middle" font-size="12" font-weight="800" fill="#7A6557">THE MACHINE</text>
+          <rect x="40" y="86" width="250" height="170" rx="14" fill="#524135"/>
+          <g fill="#E7AD81">
+            <rect x="64" y="110" width="58" height="28" rx="4"/><rect x="136" y="110" width="58" height="28" rx="4"/><rect x="208" y="110" width="58" height="28" rx="4"/>
+            <rect x="64" y="146" width="58" height="28" rx="4"/><rect x="136" y="146" width="58" height="28" rx="4"/><rect x="208" y="146" width="58" height="28" rx="4"/>
+            <rect x="64" y="182" width="58" height="28" rx="4"/><rect x="136" y="182" width="58" height="28" rx="4"/><rect x="208" y="182" width="58" height="28" rx="4"/>
+          </g>
+          <text x="165" y="236" text-anchor="middle" fill="#E7AD81" font-size="11" font-weight="600">raw options · scale · speed</text>
+          <line x1="300" y1="171" x2="356" y2="171" stroke="#B3471A" stroke-width="3" marker-end="url(#m25)"/>
+          <!-- human layer -->
+          <text x="510" y="74" text-anchor="middle" font-size="12" font-weight="800" fill="#B3471A">HUMAN-IN-THE-LEAD</text>
+          <rect x="368" y="86" width="284" height="170" rx="14" fill="#fff" stroke="#FF6623" stroke-width="2"/>
+          <rect x="388" y="100" width="244" height="32" rx="8" fill="#F7E2CD"/><text x="510" y="121" text-anchor="middle" fill="#3D3330" font-size="13" font-weight="800">Direction</text>
+          <rect x="388" y="138" width="244" height="32" rx="8" fill="#F0C9A6"/><text x="510" y="159" text-anchor="middle" fill="#3D3330" font-size="13" font-weight="800">Control</text>
+          <rect x="388" y="176" width="244" height="32" rx="8" fill="#FFB18B"/><text x="510" y="197" text-anchor="middle" fill="#3D3330" font-size="13" font-weight="800">Iteration</text>
+          <rect x="388" y="214" width="244" height="32" rx="8" fill="#FF6623"/><text x="510" y="235" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Taste</text>
+          <line x1="662" y1="171" x2="718" y2="171" stroke="#B3471A" stroke-width="3" marker-end="url(#m25)"/>
+          <!-- output -->
+          <text x="845" y="74" text-anchor="middle" font-size="12" font-weight="800" fill="#7A6557">THE WORK</text>
+          <rect x="730" y="86" width="230" height="170" rx="14" fill="#FF6623"/>
+          <text x="845" y="158" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">Finished,</text>
+          <text x="845" y="180" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">on-brand work</text>
+          <text x="845" y="216" text-anchor="middle" fill="#ffe7db" font-size="11" font-weight="600">premium · specific</text>
+        </svg>
+      </div>
+      <div class="pull orange">
+        <div class="k">The takeaway</div>
+        <div class="v">The machine generates — but direction, control, iteration, and taste keep production human-led.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 3 DIVIDER ============ -->
+  <div class="divider div3" id="ch3">
+    <div class="eyebrow"><span class="d">◆</span>Chapter 3</div>
+    <div class="ghost">03</div>
+    <h2>Competition.</h2>
+    <p>The traditional creative-production market is in aggressive compression. As GenAI commoditizes execution, the manual, fragmented, billable-hours agency model breaks — and that's a human problem, not just a technology one.</p>
+  </div>
+
+  <!-- C3 · 1 -->
+  <section class="c3">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Competition</div>
+      <div class="ghost">3.1</div>
+      <h2>The market is in<br>aggressive compression.</h2>
+      <p class="sub">As GenAI tools commoditize execution, the traditional agency model — manual, fragmented workflows and billable hours — faces a real challenge. The race to the bottom has run for a decade; the next twelve months are the finals.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 360" role="img" aria-label="Margin and value of execution decline over a decade, with a tipping point in the next 12 months into chaos">
+          <defs><marker id="c3x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A69890"/></marker></defs>
+          <line x1="70" y1="60" x2="70" y2="300" stroke="#D5C4B6" stroke-width="1.5"/>
+          <line x1="70" y1="300" x2="950" y2="300" stroke="#D5C4B6" stroke-width="1.5" marker-end="url(#c3x)"/>
+          <text x="60" y="74" text-anchor="end" font-size="10.5" fill="#A69890">high</text>
+          <text x="60" y="296" text-anchor="end" font-size="10.5" fill="#A69890">low</text>
+          <text x="40" y="180" font-size="11" font-weight="700" fill="#A69890" transform="rotate(-90 40 180)" text-anchor="middle">margin · value of execution</text>
+          <text x="430" y="334" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A69890">a decade of compression · time →</text>
+          <path d="M80 110 C 300 150, 560 210, 760 248" fill="none" stroke="#524135" stroke-width="3.5"/>
+          <text x="300" y="146" font-size="12" font-weight="800" fill="#7A6557">10+ years: the race to the bottom</text>
+          <rect x="760" y="60" width="190" height="240" fill="#B3471A" opacity="0.10"/>
+          <line x1="760" y1="60" x2="760" y2="300" stroke="#B3471A" stroke-width="2" stroke-dasharray="6 5"/>
+          <path d="M760 248 L785 296 L805 244 L828 296 L850 250 L875 296 L898 250 L920 296 L945 256" fill="none" stroke="#B3471A" stroke-width="3"/>
+          <text x="855" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#B3471A">CHAOS</text>
+          <text x="855" y="108" text-anchor="middle" font-size="10" font-weight="600" fill="#B3471A">silos stop working</text>
+          <rect x="600" y="150" width="158" height="34" rx="8" fill="#B3471A"/>
+          <text x="679" y="172" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">next 12 months: the finals</text>
+          <line x1="730" y1="184" x2="758" y2="242" stroke="#B3471A" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <p class="cap"><b>GenAI commoditizes execution; the billable-hours model breaks.</b> We're very close to the point where the tools are "good enough" — and then it happens fast.</p>
+    </div>
+  </section>
+
+  <!-- C3 · 3.2 incumbents stuck (was 3.4) -->
+  <section class="c3">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Competition</div>
+      <div class="ghost">3.2</div>
+      <h2>Incumbents are stuck<br>with their own weight.</h2>
+      <p class="sub">Legacy teams, production hierarchies, siloed processes, and heavy overhead — people learning AI in work hours, constrained by tools and expensive change management. The result is predictable.</p>
+    </div>
+    <div class="content">
+      <div class="label">The weight incumbents carry</div>
+      <div class="chips">
+        <span class="chip">Legacy teams</span><span class="chip">Production hierarchies</span><span class="chip">Siloed processes</span><span class="chip">Expensive overhead</span><span class="chip">Executive overhead &amp; politics</span><span class="chip">Learning AI in work hours</span><span class="chip">Tool limitations</span><span class="chip">Costly change management</span>
+      </div>
+      <div class="pull">
+        <div class="k">The result</div>
+        <div class="v">Traditional people, in traditional silos, using new tools — often inefficiently.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C3 · 3.3 human problem (was 3.2) -->
+  <section class="c3">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Competition</div>
+      <div class="ghost">3.3</div>
+      <h2>It's a human problem,<br>not just technology.</h2>
+      <p class="sub">People don't like change when it threatens identity, status, and expertise. In creative industries that resistance is especially intense — and traditional shops have to manage it internally.</p>
+    </div>
+    <div class="content">
+      <div class="label">Why resistance runs deep in creative industries</div>
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>Creative work is identity</h4><p>Touching the work touches the self.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Craft is tied to struggle</h4><p>Self-expression earned through effort.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Seniority creates legitimacy</h4><p>Status built over years feels at risk.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Professional vs amateur collapses</h4><p>AI blurs a once-clear boundary.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Fear of losing power</h4><p>To a younger, more technical generation.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>The IKEA effect</h4><p>People value what they struggled to make.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>The authenticity penalty</h4><p>AI-labelled work is judged more harshly — even at equal quality.</p></div>
+      </div>
+      <p class="cap"><b>It's a human problem, not just a technology problem.</b> Traditional shops have to manage this resistance internally — which slows them down further.</p>
+    </div>
+  </section>
+
+  <!-- C3 · 3.4 AI-native challengers (merged talent model + smaller teams) -->
+  <section class="c3">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Competition</div>
+      <div class="ghost">3.4</div>
+      <h2>AI-native challengers<br>are built to win.</h2>
+      <p class="sub">Designed lean from the ground up — the top 5% of talent, AI-native infrastructure, and a P&amp;L built around token usage. Smaller teams with better tools now do what used to take large teams and long timelines.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 170" role="img" aria-label="AI-native talent model uses the top five percent, not the bottom ninety-five percent">
+          <text x="60" y="34" font-size="12" font-weight="800" letter-spacing="2" fill="#A69890">AI-NATIVE TALENT MODEL</text>
+          <rect x="60" y="58" width="880" height="58" rx="10" fill="#D9CFC9"/>
+          <rect x="60" y="58" width="64" height="58" rx="10" fill="#FF6623"/>
+          <text x="92" y="93" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">5%</text>
+          <text x="540" y="93" text-anchor="middle" fill="#7A6557" font-size="13" font-weight="700">the bottom 95% — not carried</text>
+          <text x="60" y="142" font-size="12" font-weight="800" fill="#B3471A">Work with the top 5% of talent — not the bottom 95%.</text>
+        </svg>
+      </div>
+      <div class="viz">
+        <svg viewBox="0 0 1000 300" role="img" aria-label="A large team and long timeline before, versus a small team and short timeline now">
+          <defs><marker id="c3a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B3471A"/></marker></defs>
+          <text x="190" y="44" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5" fill="#A69890">BEFORE — LARGE TEAMS</text>
+          <g fill="#A69890"><circle cx="80" cy="100" r="7"/><rect x="71" y="109" width="18" height="20" rx="5"/><circle cx="120" cy="100" r="7"/><rect x="111" y="109" width="18" height="20" rx="5"/><circle cx="160" cy="100" r="7"/><rect x="151" y="109" width="18" height="20" rx="5"/><circle cx="200" cy="100" r="7"/><rect x="191" y="109" width="18" height="20" rx="5"/><circle cx="240" cy="100" r="7"/><rect x="231" y="109" width="18" height="20" rx="5"/><circle cx="280" cy="100" r="7"/><rect x="271" y="109" width="18" height="20" rx="5"/><circle cx="80" cy="150" r="7"/><rect x="71" y="159" width="18" height="20" rx="5"/><circle cx="120" cy="150" r="7"/><rect x="111" y="159" width="18" height="20" rx="5"/><circle cx="160" cy="150" r="7"/><rect x="151" y="159" width="18" height="20" rx="5"/><circle cx="200" cy="150" r="7"/><rect x="191" y="159" width="18" height="20" rx="5"/></g>
+          <rect x="70" y="205" width="250" height="16" rx="8" fill="#C4875A"/>
+          <text x="70" y="245" font-size="12" font-weight="700" fill="#7A6557">long timelines</text>
+          <line x1="370" y1="150" x2="470" y2="150" stroke="#B3471A" stroke-width="4" marker-end="url(#c3a)"/>
+          <text x="760" y="44" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5" fill="#B3471A">NOW — SMALL TEAMS, BETTER TOOLS</text>
+          <g fill="#B3471A"><circle cx="600" cy="125" r="9"/><rect x="588" y="137" width="24" height="26" rx="6"/><circle cx="650" cy="125" r="9"/><rect x="638" y="137" width="24" height="26" rx="6"/><circle cx="700" cy="125" r="9"/><rect x="688" y="137" width="24" height="26" rx="6"/></g>
+          <rect x="600" y="205" width="90" height="16" rx="8" fill="#FF6623"/>
+          <text x="600" y="245" font-size="12" font-weight="700" fill="#B3471A">short timelines</text>
+          <text x="840" y="135" font-size="15" font-weight="800" fill="#1E1915">same or</text>
+          <text x="840" y="156" font-size="15" font-weight="800" fill="#1E1915">better output</text>
+        </svg>
+      </div>
+      <p class="cap"><b>The floor drops for "good enough"; the ceiling rises for exceptional talent.</b> Great work doesn't get easier — it gets rarer, and more valuable.</p>
+    </div>
+  </section>
+
+  <!-- C3 · 3.6 the opening — incumbent vs challenger + close (was 3.5b) -->
+  <section class="c3">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Competition</div>
+      <div class="ghost">3.5</div>
+      <h2>The right time.</h2>
+      <p class="sub">Incumbents can't change fast enough. That's the opening.</p>
+    </div>
+    <div class="content">
+      <div class="pos">
+        <div class="pcol pno"><div class="ptag">✕ Incumbents</div><p>Legacy teams and deep hierarchies, siloed processes, heavy overhead and politics, a billable-hours P&amp;L, and slow, costly change.</p></div>
+        <div class="pcol pyes"><div class="ptag">✓ AI-native challengers</div><p>Lean and built ground-up around <strong>talent, tools, and AI-native infrastructure</strong> — the top 5% only, with a <strong>P&amp;L built around token usage</strong>.</p></div>
+      </div>
+      <div class="pull orange">
+        <div class="k">The opening</div>
+        <div class="v">AI-native agencies can emerge far faster than incumbents can change. It's an exciting time.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 4 DIVIDER ============ -->
+  <div class="divider div4" id="ch4">
+    <div class="eyebrow"><span class="d">◆</span>Chapter 4</div>
+    <div class="ghost">04</div>
+    <h2>What we build.</h2>
+    <p>Phase 1 — stand up a lean, craft-led, AI-native production company as a beachhead: premium AI production, always-on content engines, and the strategic assets we already hold.</p>
+  </div>
+
+  <!-- C4 · 1 -->
+  <section class="c4">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>What we build · Priority 1</div>
+      <div class="ghost">4.1</div>
+      <h2>A lean, craft-led<br>production service.</h2>
+      <p class="sub">Build a lean, flexible, craft-led, AI-native creative production service. Talent-first: cast for the craft, style, and outcome — the lead brings the right team to reach it. EPs become architects of workflow, pipeline, talent, and delivery.</p>
+    </div>
+    <div class="content">
+      <p class="cap"><b>Like film direction:</b> you don't hire a generic director — you cast for the craft, style, and outcome you want, and that lead brings the right team to get there.</p>
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>Talent-first casting</h4><p>Cast for the craft, style, and outcome — not generic roles.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>The lead brings the team</h4><p>The cast lead assembles the right people to reach the desired outcome.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>EP as architect</h4><p>EPs design the workflow, pipeline, talent, and delivery model.</p></div>
+      </div>
+      <div class="label">Why start as a service business</div>
+      <div class="chips">
+        <span class="chip">Cash flow</span><span class="chip">Reputation</span><span class="chip">Client learning</span><span class="chip">System building</span><span class="chip">Proof of craft</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- C4 · 2 -->
+  <section class="c4">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>What we build · Priority 1</div>
+      <div class="ghost">4.2</div>
+      <h2>Two production offers.</h2>
+      <p class="sub">What we actually produce in the beachhead — premium one-off ambition, and always-on systems.</p>
+    </div>
+    <div class="content">
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>AI Production</h4><p>Premium AI and hybrid content — films, pre-vis, world-building.</p><span class="cv">Value: high-fidelity ambition at compressed cost</span></div>
+        <div class="bcard"><span class="dot"></span><h4>Content Engines</h4><p>Scalable, always-on asset systems for long-tail content.</p><span class="cv">Value: a learning engine — it compounds</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C4 · 3 -->
+  <section class="c4">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>What we build · Priority 1</div>
+      <div class="ghost">4.3</div>
+      <h2>Strategically<br>powerful assets.</h2>
+      <p class="sub">The assets we already hold are unusually strong — and two of them carry outsized potential.</p>
+    </div>
+    <div class="content">
+      <div class="label">Assets you already hold</div>
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>AI production capability</h4><p>The ability to actually deliver premium AI and hybrid work.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>A point of view</h4><p>On the future of synthetic media and AI-native production.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Direct brand relationships</h4><p>Potential to build trust through the work itself.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>An AI award</h4><p>A platform championing vision and talent.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>A podcast</h4><p>A platform with interesting content.</p></div>
+      </div>
+      <div class="label">These two have huge value potential</div>
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>The AI Award</h4>
+          <ul>
+            <li>A talent-discovery engine</li>
+            <li>A community engine</li>
+            <li>Creates authority and visibility</li>
+            <li>Access to ~2,000 AI-native creatives</li>
+            <li>→ organized talent intelligence / representation</li>
+          </ul>
+        </div>
+        <div class="bcard"><span class="dot"></span><h4>The Podcast</h4>
+          <ul>
+            <li>A category-authority platform</li>
+            <li>A client-education engine</li>
+            <li>A high-trust R&amp;D arm</li>
+            <li>A media-influence channel &amp; public knowledge graph</li>
+            <li>→ strategic access to C-suite decision-makers</li>
+          </ul>
+        </div>
+      </div>
+      <div class="label">The immediate opportunity</div>
+      <div class="viz">
+        <svg viewBox="0 0 1000 200" role="img" aria-label="AI award plus creator community plus production capability equals an AI-native production platform">
+          <rect x="16" y="48" width="210" height="104" rx="13" fill="#524135"/>
+          <text x="121" y="94" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">AI Award</text>
+          <text x="121" y="114" text-anchor="middle" fill="#E7AD81" font-size="11" font-weight="600">discovery + community</text>
+          <text x="244" y="108" text-anchor="middle" fill="#B3471A" font-size="30" font-weight="800">+</text>
+          <rect x="262" y="48" width="210" height="104" rx="13" fill="#524135"/>
+          <text x="367" y="94" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">Creator community</text>
+          <text x="367" y="114" text-anchor="middle" fill="#E7AD81" font-size="11" font-weight="600">~2,000 creatives</text>
+          <text x="490" y="108" text-anchor="middle" fill="#B3471A" font-size="30" font-weight="800">+</text>
+          <rect x="508" y="48" width="210" height="104" rx="13" fill="#524135"/>
+          <text x="613" y="94" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">Production</text>
+          <text x="613" y="114" text-anchor="middle" fill="#E7AD81" font-size="11" font-weight="600">capability</text>
+          <text x="736" y="108" text-anchor="middle" fill="#B3471A" font-size="30" font-weight="800">=</text>
+          <rect x="754" y="40" width="232" height="120" rx="14" fill="#FF6623"/>
+          <text x="870" y="92" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">AI-native</text>
+          <text x="870" y="113" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">production 'platform'</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 5 DIVIDER ============ -->
+  <div class="divider div5" id="ch5">
+    <div class="eyebrow"><span class="d">◆</span>Chapter 5</div>
+    <div class="ghost">05</div>
+    <h2>Challenges &amp; risks.</h2>
+    <p>The AI landscape in 2026 is shifting so violently it's hard to price risk. Today we operate as a premium AI production service — a solid start, but only a start.</p>
+  </div>
+
+  <!-- C5 · 5.1 commoditization -->
+  <section class="c5">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Challenges &amp; risks</div>
+      <div class="ghost">5.1</div>
+      <h2>Commoditization will<br>squeeze the service model.</h2>
+      <p class="sub">We hold a 12–18 month early-adopter advantage. Over that window the tools improve and spread, more companies learn the pipelines, and traditional networks catch up. Because clients believe AI just means cheaper production, they keep pushing price down.</p>
+    </div>
+    <div class="content">
+      <div class="pull">
+        <div class="k">The risk</div>
+        <div class="v">Get stuck in the service model, face rapidly dwindling margins. It kills the multiple.</div>
+      </div>
+      <div class="viz" style="margin-top:22px">
+        <svg viewBox="0 0 1000 250" role="img" aria-label="Service company revenue multiple versus platform and SaaS2 revenue multiple">
+          <text x="60" y="32" font-size="12" font-weight="800" letter-spacing="1.5" fill="#A69890">VALUATION MULTIPLE · × REVENUE</text>
+          <line x1="120" y1="200" x2="940" y2="200" stroke="#cfc7d4" stroke-width="1.5"/>
+          <g font-size="10.5" fill="#9a90a3" text-anchor="middle">
+            <text x="120" y="220">0×</text><text x="393" y="220">5×</text><text x="667" y="220">10×</text><text x="940" y="220">15×</text>
+          </g>
+          <text x="120" y="62" font-size="13" font-weight="800" fill="#393143">Service company</text>
+          <rect x="120" y="72" width="82" height="44" rx="6" fill="#A69890"/>
+          <text x="214" y="100" font-size="12" font-weight="700" fill="#6b6276">0.5–1.5× revenue · 4–6× EBITDA</text>
+          <text x="120" y="132" font-size="13" font-weight="800" fill="#B3471A">Platform · productized · SaaS2</text>
+          <rect x="120" y="142" width="820" height="44" rx="6" fill="#FF6623"/>
+          <text x="928" y="169" font-size="12" font-weight="800" fill="#fff" text-anchor="end">5–15× revenue · 20–35×+ EBITDA</text>
+        </svg>
+      </div>
+      <div class="pull orange">
+        <div class="k">The response</div>
+        <div class="v">Diversify and build pivoting power — don't stay a pure service company.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C5 · 5.2 legal -->
+  <section class="c5">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Challenges &amp; risks</div>
+      <div class="ghost">5.2</div>
+      <h2>There is real legal and<br>compliance exposure.</h2>
+      <p class="sub">As AI moves into commercial production, the exposure is real — and it has to be designed for, not bolted on.</p>
+    </div>
+    <div class="content">
+      <div class="pull orange">
+        <div class="k">The response</div>
+        <div class="v">Build legal-aware workflows by default — retaining the full record of how every asset was made.</div>
+      </div>
+      <div class="label">Retain, by default</div>
+      <div class="chips">
+        <span class="chip">Prompts</span><span class="chip">References</span><span class="chip">Sources</span><span class="chip">Approvals</span><span class="chip">Licenses</span><span class="chip">Model / tool usage</span><span class="chip">Artist agreements</span><span class="chip">Client sign-offs</span>
+      </div>
+      <div class="pull">
+        <div class="k">Why it matters</div>
+        <div class="v">The same record that protects us legally is also what makes us trusted in Europe — risk control and the product are the same workflow.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C5 · 5.3 bias -->
+  <section class="c5">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Challenges &amp; risks</div>
+      <div class="ghost">5.3</div>
+      <h2>Fighting the bias<br>against AI creativity.</h2>
+      <p class="sub">Beyond tools and law sits a human challenge: deeply ingrained bias against AI-supported creativity — the authenticity penalty. Part of the job is shifting that perception, with work good enough to win on its own merits.</p>
+    </div>
+    <div class="content">
+      <div class="statbox">
+        <div class="big">18<span style="font-size:30px">%</span></div>
+        <div class="txt">Only 18% of people react positively to clearly AI-generated advertising — and 39% react negatively (NielsenIQ, 2025). Audiences are sensitive to work that feels generic or hollow, which is exactly why distinctive, human-led craft wins.</div>
+      </div>
+      <div class="pull orange">
+        <div class="k">The long game</div>
+        <div class="v">Change minds with the work — when AI-made craft is undeniably excellent, the bias starts to fade.</div>
+        <div class="q">"When the technology becomes widely accessible, distinctiveness matters even more."<cite>— Vinne Schifferstein Vidal, MC&amp;V</cite></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C5 · 5.4 the abundance trap -->
+  <section class="c5">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Challenges &amp; risks</div>
+      <div class="ghost">5.4</div>
+      <h2>The abundance trap.</h2>
+      <p class="sub">Generation is cheap — but coordination, iteration inflation, and consistency drift blow costs back up. 20% of the time gets you to 80%; the last 20% takes 80% of the time. And that last 20% is exactly where craft lives.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 240" role="img" aria-label="Getting to 80 percent takes 20 percent of the time; the last 20 percent of finishing takes 80 percent of the time">
+          <text x="60" y="32" font-size="12" font-weight="800" letter-spacing="1.5" fill="#9a90a3">WHERE THE TIME ACTUALLY GOES</text>
+          <text x="120" y="64" font-size="13" font-weight="800" fill="#393143">Getting to 80% — "good enough"</text>
+          <rect x="120" y="74" width="164" height="46" rx="6" fill="#E7AD81"/>
+          <text x="298" y="102" font-size="12" font-weight="700" fill="#6b6276">≈ 20% of the time · fast with AI</text>
+          <text x="120" y="148" font-size="13" font-weight="800" fill="#B3471A">The last 20% — finishing &amp; craft</text>
+          <rect x="120" y="158" width="656" height="46" rx="6" fill="#FF6623"/>
+          <text x="764" y="186" font-size="12" font-weight="800" fill="#fff" text-anchor="end">≈ 80% of the time · the abundance trap</text>
+        </svg>
+      </div>
+      <p class="cap"><b>In traditional craft, that last 20% — the finishing — is what separates good work from great.</b> AI just made that last 20% a whole lot more complicated. It's a learning curve everyone has to go through — and a reason the savings often don't show up.</p>
+      <div class="pull orange">
+        <div class="k">Why this is our wedge</div>
+        <div class="v">Managing abundance — coordination, consistency, finishing — is precisely the production layer we sell. The trap for everyone else is the case for us.</div>
+        <div class="q">"Infinite possibility may prove to be far more expensive than anyone expected."<cite>— Vinne Schifferstein Vidal, MC&amp;V</cite></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 6 DIVIDER ============ -->
+  <div class="divider div6" id="ch6">
+    <div class="eyebrow"><span class="d">◆</span>Chapter 6</div>
+    <div class="ghost">06</div>
+    <h2>Value architecture<br>&amp; creation.</h2>
+    <p>Where durable value lives — and how we climb to it. When the tech converges, the moat moves to architecture: proprietary data, taste, and orchestration. From there we climb rung by rung — decoupling price from time, productizing what repeats, building the talent and brand-engine moats, converting it into recurring revenue, with a European trust layer that makes the whole system safe to buy.</p>
+  </div>
+
+  <!-- C6 · 6.1 architecture is the moat -->
+  <section class="c6">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Value architecture &amp; creation</div>
+      <div class="ghost">6.1</div>
+      <h2>When tech converges…</h2>
+      <p class="sub">The tools are in flux, but convergence is happening — progress shifts from step-changes to refinement, cost-cutting, and integration. When the underlying tech reaches parity, pure technical differentiation ends. The moat becomes what the model can't copy.</p>
+    </div>
+    <div class="content">
+      <div class="label">Where the moat moves to</div>
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>Proprietary asset training</h4><p>Models tuned on a brand's own history.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Unique human taste</h4><p>The judgment the machine can't supply.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Orchestration architecture</h4><p>How talent, tools, and process fit together.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>A real data pipeline</h4><p>Brand history, real-time consumer intent, custom style guides.</p></div>
+      </div>
+      <div class="pull">
+        <div class="k">Where the long-term value is</div>
+        <div class="v">Not one-off AI projects — but turning service knowledge into value-based packages, productized services, production infrastructure, brand engines, a managed AI talent system, and eventually a software-enabled model.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C6 · 6.2 the value ladder -->
+  <section class="c6">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Value architecture &amp; creation</div>
+      <div class="ghost">6.2</div>
+      <h2>Climb the value ladder.</h2>
+      <p class="sub">From selling time at the bottom to owning infrastructure at the top — every rung up the ladder multiplies enterprise value. The valuation math is undeniable: you have to climb.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 520" role="img" aria-label="A value ladder: from production capability at the bottom to SaaS2 infrastructure at the top, with enterprise value rising">
+          <defs><marker id="vlup" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 10 L5 0 L10 10 z" fill="#3a2a1c"/></marker></defs>
+          <!-- value arrow -->
+          <line x1="68" y1="500" x2="68" y2="44" stroke="#3a2a1c" stroke-width="2.5" marker-end="url(#vlup)"/>
+          <text x="38" y="280" font-size="11.5" font-weight="800" letter-spacing="1.5" fill="#7A6557" transform="rotate(-90 38 280)" text-anchor="middle">ENTERPRISE VALUE</text>
+          <!-- rung 6 top -->
+          <rect x="150" y="48" width="810" height="62" rx="12" fill="#B3471A"/>
+          <text x="178" y="88" font-size="22" font-weight="900" fill="#fff">6</text>
+          <text x="212" y="80" font-size="15.5" font-weight="800" fill="#fff">SaaS2 / infrastructure</text>
+          <text x="212" y="99" font-size="11.5" fill="#ffd9c7">The full ecosystem — the holy grail.</text>
+          <text x="940" y="84" font-size="11" font-weight="800" fill="#fff" text-anchor="end">5–15× rev</text>
+          <!-- rung 5 -->
+          <rect x="150" y="126" width="810" height="62" rx="12" fill="#FF6623"/>
+          <text x="178" y="166" font-size="22" font-weight="900" fill="#fff">5</text>
+          <text x="212" y="158" font-size="15.5" font-weight="800" fill="#fff">Production architecture &amp; integration</text>
+          <text x="212" y="177" font-size="11.5" fill="#fff">Embedded in how brands operate.</text>
+          <!-- rung 4 -->
+          <rect x="150" y="204" width="810" height="62" rx="12" fill="#FF8C57"/>
+          <text x="178" y="244" font-size="22" font-weight="900" fill="#fff">4</text>
+          <text x="212" y="236" font-size="15.5" font-weight="800" fill="#fff">Platform / marketplace</text>
+          <text x="212" y="255" font-size="11.5" fill="#fff">Orchestrate talent, brand engines, ethics &amp; legal.</text>
+          <!-- rung 3 -->
+          <rect x="150" y="282" width="810" height="62" rx="12" fill="#E7AD81"/>
+          <text x="178" y="322" font-size="22" font-weight="900" fill="#3a2a1c">3</text>
+          <text x="212" y="314" font-size="15.5" font-weight="800" fill="#3a2a1c">Recurring clients</text>
+          <text x="212" y="333" font-size="11.5" fill="#6b513a">Retained by nature.</text>
+          <!-- rung 2 -->
+          <rect x="150" y="360" width="810" height="62" rx="12" fill="#C4875A"/>
+          <text x="178" y="400" font-size="22" font-weight="900" fill="#3a2a1c">2</text>
+          <text x="212" y="392" font-size="15.5" font-weight="800" fill="#fff">Productized services</text>
+          <text x="212" y="411" font-size="11.5" fill="#fbeee3">Fixed packages — e.g. the creator community.</text>
+          <!-- rung 1 bottom -->
+          <rect x="150" y="438" width="810" height="62" rx="12" fill="#A69890"/>
+          <text x="178" y="478" font-size="22" font-weight="900" fill="#2b2521">1</text>
+          <text x="212" y="470" font-size="15.5" font-weight="800" fill="#fff">Production capability</text>
+          <text x="212" y="489" font-size="11.5" fill="#efeae6">Sell time &amp; tools, project by project.</text>
+          <text x="940" y="474" font-size="11" font-weight="800" fill="#fff" text-anchor="end">0.5–1.5× rev</text>
+          <!-- MC&V position markers -->
+          <line x1="700" y1="446" x2="700" y2="334" stroke="#1E1915" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#vlup)"/>
+          <rect x="596" y="450" width="208" height="36" rx="18" fill="#1E1915"/>
+          <text x="700" y="473" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">● MC&amp;V — TODAY</text>
+          <rect x="592" y="292" width="226" height="36" rx="18" fill="#fff" stroke="#1E1915" stroke-width="2"/>
+          <text x="705" y="315" text-anchor="middle" fill="#1E1915" font-size="12" font-weight="800">NEAR-TERM TARGET</text>
+        </svg>
+      </div>
+      <div class="pull orange">
+        <div class="k">The takeaway</div>
+        <div class="v">0.5–1.5× revenue at the bottom; 5–15× at the top. The valuation math is undeniable — you have to climb the ladder. MC&amp;V is on rung 1 today, and rung 3 is well within reach.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C6 · 6.3 pricing model -->
+  <section class="c6">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Value architecture &amp; creation</div>
+      <div class="ghost">6.3</div>
+      <h2>Decouple time<br>from value.</h2>
+      <p class="sub">The only way to expand margin is to stop selling hours. The future is hybrid billing — charge for human craft <em>and</em> for the proprietary technology and automation layer — with fixed offers instead of custom-quoting everything, fully controlling the variables.</p>
+    </div>
+    <div class="content">
+      <div class="trans">
+        <div class="from"><div class="lab">✕ Billing for time</div><div class="words">Hours × rate — capped margin, and AI makes the hours fall</div></div>
+        <div class="ar">→</div>
+        <div class="to"><div class="lab">✓ Hybrid billing</div><div class="words">Human craft + proprietary tech / automation — margin can expand</div></div>
+      </div>
+      <div class="label">Then lock down every variable</div>
+      <div class="chips">
+        <span class="chip">Number of concepts</span><span class="chip">Revision rounds</span><span class="chip">Markets</span><span class="chip">Formats</span><span class="chip">Approval timings</span><span class="chip">Client responsibilities</span><span class="chip">What counts as "done"</span><span class="chip">What triggers a change request</span>
+      </div>
+      <div class="pull orange">
+        <div class="k">The principle</div>
+        <div class="v">Fixed offers, not custom quotes. Control the variables — and the margin follows.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C6 · 6.4 productized packages -->
+  <section class="c6">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Value architecture &amp; creation</div>
+      <div class="ghost">6.4</div>
+      <h2>Productized<br>packages.</h2>
+      <p class="sub">Fixed, repeatable offers — sold as products, not bespoke projects. Each one names exactly what's delivered.</p>
+    </div>
+    <div class="content">
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>AI Creative Sprint</h4><p>2 weeks · 3 creative routes · 15 style frames · 3 motion tests · a recommendation.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Brand Engine Sprint</h4><p>8–12 weeks · one product/category · repeatable workflow · 50–100 assets · approval system · performance feedback loop.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>AI Production Governance Setup</h4><p>Responsible-AI policy · approved tools · rights checklist · audit trail · client workflow.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>European Market Versioning Engine</h4><p>Localized adaptation across 5–8 markets, languages, formats &amp; platform specs.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>AI Character Development Sprint</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>AI Product Launch Content System</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>AI Social Versioning Package</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>AI Pre-vis &amp; Pitch Film Package</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>AI Workflow Audit</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>AI Workflow Transformation</h4></div>
+      </div>
+      <div class="statbox">
+        <div class="big">€75k</div>
+        <div class="txt">"This pilot costs €75k and delivers an approved AI production workflow plus 60 usable assets." Priced as a product — not an open-ended estimate.</div>
+      </div>
+      <p class="cap"><b>Fixed price needs fixed scope.</b> Every package names the deliverables, the number of revisions, and what counts as "done" — and sets iteration expectations up front. That scope discipline is exactly what keeps the margin (and protects against the abundance trap).</p>
+    </div>
+  </section>
+
+  <!-- C6 · 6.5 brand engines -->
+  <section class="c6">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Value architecture &amp; creation</div>
+      <div class="ghost">6.5</div>
+      <h2>Brand Engines turn<br>work into stickiness.</h2>
+      <p class="sub">You're already creating sandboxed brand engines that sustain knowledge and learning around creative decisions. The opportunity: claim this as an owned, recurring service — the more of a brand's world lives in our system, the harder we are to replace.</p>
+    </div>
+    <div class="content">
+      <div class="label">What a brand engine includes</div>
+      <div class="chips">
+        <span class="chip">Brand memory</span><span class="chip">Brand identity layer</span><span class="chip">Visual world</span><span class="chip">Tone-of-voice system</span><span class="chip">Approved prompt patterns</span><span class="chip">Character systems</span><span class="chip">Product rules</span><span class="chip">Legal &amp; compliance rules</span><span class="chip">Reusable assets</span><span class="chip">Versioning logic</span><span class="chip">Learning reports</span><span class="chip">LoRAs / fine-tuned components</span>
+      </div>
+      <div class="pull">
+        <div class="k">The opportunity</div>
+        <div class="v">Claim brand engines as an owned, recurring service. The more of a brand's world lives inside our system — memory, rules, assets, learnings — the stickier, and harder to replace, the relationship becomes.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C6 · 6.6 talent moat -->
+  <section class="c6">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Value architecture &amp; creation</div>
+      <div class="ghost">6.6</div>
+      <h2>Turn the talent network<br>into resource intelligence.</h2>
+      <p class="sub">AI is reshaping roles: repetitive execution is automated, while strategy, creativity, and judgment matter more. The 2,000 creatives become a moat <em>only</em> if we organize them into a resource-intelligence layer.</p>
+    </div>
+    <div class="content">
+      <div class="label">What we track per creator</div>
+      <div class="chips">
+        <span class="chip">Craft level</span><span class="chip">Tool expertise</span><span class="chip">Style</span><span class="chip">Reliability</span><span class="chip">Commercial maturity</span><span class="chip">Availability</span><span class="chip">Rates</span><span class="chip">Collaboration history</span><span class="chip">Best use cases</span><span class="chip">Output quality</span>
+      </div>
+      <div class="label">Potential products</div>
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>AI talent matching</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>Managed AI creator teams</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>Certified AI creator network</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>Artist collaboration programs</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>AI production set-crew assembly</h4></div>
+      </div>
+      <div class="pull">
+        <div class="k">The honest network number</div>
+        <div class="v">Of the ~2,000 specialists, how many have completed a real paid commercial brief and could deploy immediately? That number decides whether the network is a deployable asset.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C6 · 6.7 recurring revenue -->
+  <section class="c6">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Value architecture &amp; creation</div>
+      <div class="ghost">6.7</div>
+      <h2>Build toward<br>recurring revenue.</h2>
+      <p class="sub">The destination is recurring — revenue that compounds and lifts the multiple. From projects, to packages, to running the engine itself.</p>
+    </div>
+    <div class="content">
+      <div class="pull orange">
+        <div class="k">The pitch</div>
+        <div class="v">"We run your AI content production engine."</div>
+      </div>
+      <div class="label">Recurring revenue lines</div>
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>Monthly managed service</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>Brand engine subscription</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>Brand memory / learning layer</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>AI workflow licensing</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>Talent orchestration fee</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>Production orchestration layer</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>Asset versioning platform</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>Review / governance / audit layer</h4></div>
+        <div class="bcard"><span class="dot"></span><h4>Market localization engine</h4></div>
+      </div>
+      <p class="cap"><b>This is rung 3 — retained by nature.</b> It's also the bridge to the platform rungs above, where the valuation multiple really changes.</p>
+    </div>
+  </section>
+
+  <!-- C6 · 6.8 Europe compliance -->
+  <section class="c6">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Value architecture &amp; creation</div>
+      <div class="ghost">6.8</div>
+      <h2>In Europe,<br>compliance is the product.</h2>
+      <p class="sub">In Europe, AI creative production is judged not just on whether the output looks good, but on whether the process is explainable, compliant, rights-aware, and safe. GDPR and GAIA-X are design principles; the EU AI Act sets the bar. A US-style "faster and cheaper" pitch isn't enough.</p>
+    </div>
+    <div class="content">
+      <div class="label">What European clients will ask</div>
+      <div class="chips">
+        <span class="chip">What data was used?</span><span class="chip">Who owns the output?</span><span class="chip">Can we prove approvals?</span><span class="chip">Can we trace the workflow?</span><span class="chip">Exposed under GDPR?</span><span class="chip">Copyright?</span><span class="chip">The EU AI Act?</span>
+      </div>
+      <div class="statbox">
+        <div class="big">13.5%</div>
+        <div class="txt">Only 13.5% of EU enterprises (10+ employees) had adopted AI by 2024 — with regulatory uncertainty a leading barrier (Eurostat, 2025). The market is wide open for a partner who makes adoption safe.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C6 · 6.9 governed workflow -->
+  <section class="c6">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Value architecture &amp; creation</div>
+      <div class="ghost">6.9</div>
+      <h2>A governed workflow<br>they can trust.</h2>
+      <p class="sub">The positioning: "fast enough for marketing, structured enough for procurement, transparent enough for legal, and governed enough for compliance." That trust rests on one thing — a fully documented audit trail.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 200" role="img" aria-label="A connected, fully documented audit trail from brief to delivery">
+          <defs><marker id="atr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FF6623"/></marker></defs>
+          <text x="500" y="30" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5" fill="#A69890">THE AUDIT TRAIL — EVERY STEP DOCUMENTED, END TO END</text>
+          <g font-size="10.5" font-weight="800" text-anchor="middle" fill="#B3471A">
+            <rect x="10" y="70" width="92" height="54" rx="10" fill="#fff" stroke="#F0C9A6"/><text x="56" y="102">Brief</text>
+            <rect x="121" y="70" width="92" height="54" rx="10" fill="#fff" stroke="#F0C9A6"/><text x="167" y="102">Prompts</text>
+            <rect x="232" y="70" width="92" height="54" rx="10" fill="#fff" stroke="#F0C9A6"/><text x="278" y="102">Model</text>
+            <rect x="343" y="70" width="92" height="54" rx="10" fill="#fff" stroke="#F0C9A6"/><text x="389" y="102">References</text>
+            <rect x="454" y="70" width="92" height="54" rx="10" fill="#fff" stroke="#F0C9A6"/><text x="500" y="102">Approvals</text>
+            <rect x="565" y="70" width="92" height="54" rx="10" fill="#fff" stroke="#F0C9A6"/><text x="611" y="102">Review</text>
+            <rect x="676" y="70" width="92" height="54" rx="10" fill="#fff" stroke="#F0C9A6"/><text x="722" y="102">Rights</text>
+            <rect x="787" y="70" width="92" height="54" rx="10" fill="#fff" stroke="#F0C9A6"/><text x="833" y="102">Versions</text>
+            <rect x="898" y="70" width="92" height="54" rx="10" fill="#FF6623" stroke="#FF6623"/><text x="944" y="102" fill="#fff">Delivery</text>
+          </g>
+          <g stroke="#FF6623" stroke-width="2.5">
+            <line x1="104" y1="97" x2="117" y2="97" marker-end="url(#atr)"/>
+            <line x1="215" y1="97" x2="228" y2="97" marker-end="url(#atr)"/>
+            <line x1="326" y1="97" x2="339" y2="97" marker-end="url(#atr)"/>
+            <line x1="437" y1="97" x2="450" y2="97" marker-end="url(#atr)"/>
+            <line x1="548" y1="97" x2="561" y2="97" marker-end="url(#atr)"/>
+            <line x1="659" y1="97" x2="672" y2="97" marker-end="url(#atr)"/>
+            <line x1="770" y1="97" x2="783" y2="97" marker-end="url(#atr)"/>
+            <line x1="881" y1="97" x2="894" y2="97" marker-end="url(#atr)"/>
+          </g>
+          <text x="500" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7A6557">Documented · traceable · explainable — what procurement, legal &amp; compliance can sign off</text>
+        </svg>
+      </div>
+      <div class="label">One workflow, trusted by four teams</div>
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>Marketing</h4><p>Fast enough to keep up with the channel.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Procurement</h4><p>Structured enough to buy with confidence.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Legal</h4><p>Transparent enough to clear rights and ownership.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Compliance</h4><p>Governed enough to satisfy the EU AI Act.</p></div>
+      </div>
+      <div class="label">The European operating model</div>
+      <div class="chips">
+        <span class="chip">Governance</span><span class="chip">Client process</span><span class="chip">Delivery discipline</span><span class="chip">Documentation</span><span class="chip">Risk controls</span><span class="chip">Local partnerships</span><span class="chip">Commercial trust</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 8 DIVIDER (transition statement) ============ -->
+  <div class="divider div8" id="ch8">
+    <div class="eyebrow"><span class="d">◆</span>Chapter 7 · Brand Production OS</div>
+    <div class="ghost">07</div>
+    <h2>After rung 3, you don't climb<br>by selling more —<br>you climb by encoding more.</h2>
+    <p>The jump from a great service business to a high-multiple company isn't more sales. It's encoding judgment into a system that delivers without you.</p>
+  </div>
+
+  <!-- C8 · 8.1 the climb, rung by rung -->
+  <section class="c8">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Brand Production OS</div>
+      <div class="ghost">7.1</div>
+      <h2>The climb,<br>rung by rung.</h2>
+      <p class="sub">Each rung is reached by encoding what the rung below used to do by hand. The action <em>between</em> the rungs is the whole game.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 600" role="img" aria-label="The value ladder with the encoding action that climbs from each rung to the next">
+          <defs><marker id="lc8" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 10 L5 0 L10 10 z" fill="#1E1915"/></marker></defs>
+          <line x1="70" y1="566" x2="70" y2="40" stroke="#1E1915" stroke-width="2.5" marker-end="url(#lc8)"/>
+          <text x="42" y="300" font-size="11" font-weight="800" letter-spacing="1.2" fill="#7A6557" transform="rotate(-90 42 300)" text-anchor="middle">VALUE · MARGIN · MULTIPLE</text>
+          <!-- rungs -->
+          <rect x="150" y="44" width="700" height="54" rx="11" fill="#B3471A"/><text x="172" y="77" font-size="13.5" font-weight="800" fill="#fff">6 · SaaS² / infrastructure</text>
+          <text x="940" y="77" text-anchor="end" font-size="11" font-weight="800" fill="#B3471A">5–15×</text>
+          <rect x="150" y="138" width="700" height="54" rx="11" fill="#FF6623"/><text x="172" y="171" font-size="13.5" font-weight="800" fill="#fff">5 · Production architecture</text>
+          <rect x="150" y="232" width="700" height="54" rx="11" fill="#FF8C57"/><text x="172" y="265" font-size="13.5" font-weight="800" fill="#fff">4 · Platform / marketplace</text>
+          <rect x="150" y="326" width="700" height="54" rx="11" fill="#E7AD81"/><text x="172" y="359" font-size="13.5" font-weight="800" fill="#3a2a1c">3 · Recurring clients</text>
+          <rect x="150" y="420" width="700" height="54" rx="11" fill="#C4875A"/><text x="172" y="453" font-size="13.5" font-weight="800" fill="#fff">2 · Productized services</text>
+          <rect x="150" y="514" width="700" height="54" rx="11" fill="#A69890"/><text x="172" y="547" font-size="13.5" font-weight="800" fill="#fff">1 · Project work — sell time &amp; tools</text>
+          <text x="940" y="547" text-anchor="end" font-size="11" font-weight="800" fill="#7A6557">0.5–1.5×</text>
+          <!-- encoding actions in the gaps -->
+          <g font-size="11.5" font-style="italic" fill="#6b5d56" text-anchor="middle">
+            <text x="160" y="122" fill="#B3471A" font-style="normal" font-weight="900">↑</text><text x="510" y="122">Close the loop: encoded judgment becomes licensable infrastructure</text>
+            <text x="160" y="216" fill="#B3471A" font-style="normal" font-weight="900">↑</text><text x="510" y="216">Embed into how each brand operates daily — become the rails</text>
+            <text x="160" y="310" fill="#B3471A" font-style="normal" font-weight="900">↑</text><text x="510" y="310">Open the orchestration layer to many brands</text>
+            <text x="160" y="404" fill="#B3471A" font-style="normal" font-weight="900">↑</text><text x="510" y="404">Brand memory makes packages sticky — clients re-buy by default</text>
+            <text x="160" y="498" fill="#B3471A" font-style="normal" font-weight="900">↑</text><text x="510" y="498">Standardize what repeats into fixed packages</text>
+          </g>
+          <line x1="900" y1="352" x2="900" y2="104" stroke="#1E1915" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#lc8)"/>
+          <text x="924" y="228" transform="rotate(-90 924 228)" text-anchor="middle" font-size="12" font-weight="900" fill="#B3471A">THE AMBITION · rung 3 → 6</text>
+        </svg>
+      </div>
+      <p class="cap"><b>Every step encodes more → less human per output → higher margin → higher multiple.</b> The encoding is the climb.</p>
+    </div>
+  </section>
+
+  <!-- C8 · 8.2 from project work to infrastructure -->
+  <section class="c8">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Brand Production OS</div>
+      <div class="ghost">7.2</div>
+      <h2>Introducing Brand Production OS:<br>from project work to infrastructure.</h2>
+      <p class="sub">Brand Production OS is a brand-production <em>memory</em> — an AI-powered system that ingests everything you produce and compounds it into an asset that makes every future asset faster, safer, more on-brand, and easier to approve. It's your brand engine on steroids.</p>
+    </div>
+    <div class="content">
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>Every project encodes expertise</h4><p>Each one moves a piece of expertise out of people's heads and into the system.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Encoded once, delivered forever</h4><p>That piece is then delivered repeatedly, at scale, with less human effort — at higher margin.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>We don't replace the humans</h4><p>We bottle what "good" looks like, so the craft is freed to focus on what only humans can do.</p></div>
+      </div>
+      <div class="viz" style="margin-top:18px">
+        <svg viewBox="0 0 1000 392" role="img" aria-label="AI-native operating system: people direct AI agents on a shared brand brain that improves over time">
+          <text x="500" y="24" text-anchor="middle" font-size="11.5" font-weight="800" letter-spacing="1" fill="#A69890">PEOPLE DIRECT AI AGENTS ON A SHARED BRAND BRAIN THAT IMPROVES OVER TIME</text>
+          <rect x="340" y="42" width="320" height="62" rx="12" fill="#1E1915"/>
+          <text x="500" y="70" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">PEOPLE</text>
+          <text x="500" y="90" text-anchor="middle" fill="#E7AD81" font-size="11" font-weight="600">strategy · taste · judgement · client trust</text>
+          <g stroke="#C4875A" stroke-width="2"><line x1="430" y1="104" x2="266" y2="150"/><line x1="500" y1="104" x2="500" y2="150"/><line x1="570" y1="104" x2="734" y2="150"/></g>
+          <g font-size="11" font-weight="800" text-anchor="middle" fill="#B3471A">
+            <rect x="40" y="150" width="140" height="52" rx="10" fill="#fff" stroke="#FF8C57"/><text x="110" y="181">Brand Memory</text>
+            <rect x="196" y="150" width="140" height="52" rx="10" fill="#fff" stroke="#FF8C57"/><text x="266" y="181">Creative QA</text>
+            <rect x="352" y="150" width="140" height="52" rx="10" fill="#fff" stroke="#FF8C57"/><text x="422" y="181">PromptOps + Router</text>
+            <rect x="508" y="150" width="140" height="52" rx="10" fill="#fff" stroke="#FF8C57"/><text x="578" y="181">Production Intel</text>
+            <rect x="664" y="150" width="140" height="52" rx="10" fill="#fff" stroke="#FF8C57"/><text x="734" y="181">Rights &amp; Reuse</text>
+            <rect x="820" y="150" width="140" height="52" rx="10" fill="#fff" stroke="#FF8C57"/><text x="890" y="181">Localization</text>
+          </g>
+          <g stroke="#C4875A" stroke-width="2" stroke-dasharray="4 3"><line x1="110" y1="202" x2="110" y2="266"/><line x1="266" y1="202" x2="266" y2="266"/><line x1="422" y1="202" x2="422" y2="266"/><line x1="578" y1="202" x2="578" y2="266"/><line x1="734" y1="202" x2="734" y2="266"/><line x1="890" y1="202" x2="890" y2="266"/></g>
+          <rect x="40" y="266" width="920" height="80" rx="12" fill="#524135"/>
+          <text x="500" y="300" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">BRAND BRAIN — the shared context layer</text>
+          <text x="500" y="324" text-anchor="middle" fill="#E7AD81" font-size="11" font-weight="600">brand memory · style guides · approved prompts · rights &amp; licenses · performance learnings · permissions</text>
+        </svg>
+      </div>
+      <div class="label">The capability pillars</div>
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>Brand Memory</h4><p>Ingests brand guidelines, past campaigns, decks, scripts, moodboards, approved &amp; rejected assets, legal comments, localization notes and client feedback.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Creative QA / Approval Copilot</h4><p>Approvals are one of the biggest hidden costs in production — this scores and pre-approves work against brand rules.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>PromptOps + Model Router</h4><p>A routing layer across many models and workflows — when to use Midjourney, Runway, Firefly, Veo, Flux, etc.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Production Intelligence</h4><p>Production reality, tracked: cycle time, bottlenecks, rework and approval delays.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Rights, Reuse &amp; Compliance</h4><p>Usage rights, likeness, music, model, location, claims and AI-training controls — and where LoRAs / fine-tunes are allowed.</p></div>
+        <div class="bcard" style="border-style:dashed;opacity:.6"><h4 style="color:#A69890;font-size:24px;margin-top:2px">＋</h4><p>More capabilities plug in over time.</p></div>
+        <div class="bcard" style="border-style:dashed;opacity:.6"><h4 style="color:#A69890;font-size:24px;margin-top:2px">＋</h4></div>
+        <div class="bcard" style="border-style:dashed;opacity:.6"><h4 style="color:#A69890;font-size:24px;margin-top:2px">＋</h4></div>
+      </div>
+      <div class="pull orange">
+        <div class="k">Why it compounds</div>
+        <div class="v">Our production company becomes the data engine; the Brand Production OS becomes the compounding asset — making every future asset faster, safer, more on-brand, more reusable, and easier to approve.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C8 · 8.3 why defensible -->
+  <section class="c8">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Brand Production OS</div>
+      <div class="ghost">7.3</div>
+      <h2>Why this<br>is defensible.</h2>
+      <p class="sub">SaaS² — software that gets smarter because expert humans curate inside it. Only this hybrid setup can do it well.</p>
+    </div>
+    <div class="content">
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>The hybrid is the moat</h4><p>Pure software is copyable. A pure agency is the low-margin trap we both know. The defensible thing is the hybrid.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Craft is the engine, not overhead</h4><p>The human craft generates the data the software runs on. Every "this is on-brand, this isn't, here's why" trains the system.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Margin inverts vs an agency</h4><p>As it scales, human cost per output falls while value compounds. Scaling makes it more profitable, not less.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C8 · 8.4 value architecture -->
+  <section class="c8">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Brand Production OS</div>
+      <div class="ghost">7.4</div>
+      <h2>The value<br>architecture.</h2>
+      <p class="sub">Same effort, radically different enterprise value — it depends entirely on where the revenue sits.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 210" role="img" aria-label="Agency revenue valued 0.5 to 1.5 times; recurring software-backed revenue valued 5 to 15 times">
+          <text x="60" y="28" font-size="12" font-weight="800" letter-spacing="1.5" fill="#A69890">VALUATION MULTIPLE · × REVENUE</text>
+          <text x="120" y="58" font-size="13" font-weight="800" fill="#7A6557">Agency / services</text>
+          <rect x="120" y="66" width="82" height="40" rx="7" fill="#A69890"/>
+          <text x="214" y="91" font-size="12" font-weight="700" fill="#7A6557">0.5–1.5× — the structural ceiling</text>
+          <text x="120" y="138" font-size="13" font-weight="800" fill="#B3471A">Recurring · productized · software-backed</text>
+          <rect x="120" y="146" width="820" height="40" rx="7" fill="#FF6623"/>
+          <text x="928" y="171" font-size="13" font-weight="800" fill="#fff" text-anchor="end">5–15×</text>
+        </svg>
+      </div>
+      <div class="pull orange">
+        <div class="k">Built to climb</div>
+        <div class="v">Brand Production OS is built to climb the ladder: from project work → embedded brand systems → licensable infrastructure.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="statement">
+    <h2>MC&amp;V is an <u>AI-native</u> creative production platform.</h2>
+    <p>It takes the disconnected pieces brands wrestle with today and turns them into one governed, learning system — built around premium, specialised, emotionally distinctive hero work at the centre.</p>
+  </div>
+
+  <!-- C8 · 8.5 the flywheel -->
+  <section class="c8">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>Brand Production OS</div>
+      <div class="ghost">7.5</div>
+      <h2>A flywheel,<br>not a side project.</h2>
+      <p class="sub">Brand Production OS doesn't compete with MC&amp;V — each company makes the other stronger.</p>
+    </div>
+    <div class="content">
+      <div class="gtable">
+        <div class="row"><div class="cell h">MC&amp;V gives Brand Production OS</div><div class="cell h">Brand Production OS gives MC&amp;V</div></div>
+        <div class="row"><div class="cell">First proving ground &amp; reference client</div><div class="cell">AI-production capability competitors won't have</div></div>
+        <div class="row"><div class="cell">Access to vetted production talent</div><div class="cell">A hedge against the margin erosion hitting us all</div></div>
+        <div class="row"><div class="cell">Warm intros to brand-side buyers</div><div class="cell">A stake in a high-multiple asset</div></div>
+        <div class="row"><div class="cell">Credibility anchor</div><div class="cell">A magnet for ambitious talent to build with</div></div>
+      </div>
+      <div class="pull orange">
+        <div class="k">The point</div>
+        <div class="v">This isn't a side project that competes with us. It's a flywheel.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 9 DIVIDER ============ -->
+  <div class="divider div9" id="ch9">
+    <div class="eyebrow"><span class="d">◆</span>Chapter 8 · The build</div>
+    <div class="ghost">08</div>
+    <h2>Building<br>MC&amp;V Europe.</h2>
+    <p>Three equal regional partners, a clean European entity, simple cross-border economics, and a six-month roadmap from relocation to scale.</p>
+  </div>
+
+  <!-- C9 · 9.1 three equal regions -->
+  <section class="c9">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>The build</div>
+      <div class="ghost">8.1</div>
+      <h2>Three equal<br>regional partners.</h2>
+      <p class="sub">MC&amp;V Global is three equal regional partnerships. I join as founding partner for Europe — with a full build mandate, and authority over the regional P&amp;L and growth strategy.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 210" role="img" aria-label="MC&amp;V global: Australia, Europe and US, each an equal 33% regional partner">
+          <text x="500" y="32" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5" fill="#7a8290">MC&amp;V GLOBAL — THREE EQUAL PARTNERS</text>
+          <g>
+            <rect x="60" y="60" width="276" height="110" rx="14" fill="#C4875A"/>
+            <text x="198" y="100" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">Australia</text>
+            <text x="198" y="134" text-anchor="middle" fill="#fff" font-size="26" font-weight="900">33%</text>
+            <text x="198" y="156" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="600">production hub (initially)</text>
+          </g>
+          <g>
+            <rect x="362" y="54" width="276" height="122" rx="14" fill="#FF6623" stroke="#1E1915" stroke-width="2.5"/>
+            <text x="500" y="96" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">Europe</text>
+            <text x="500" y="130" text-anchor="middle" fill="#fff" font-size="26" font-weight="900">33%</text>
+            <text x="500" y="152" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">founding partner · full build mandate</text>
+          </g>
+          <g>
+            <rect x="664" y="60" width="276" height="110" rx="14" fill="#E7AD81"/>
+            <text x="802" y="100" text-anchor="middle" fill="#3a2a1c" font-size="16" font-weight="800">United States</text>
+            <text x="802" y="134" text-anchor="middle" fill="#3a2a1c" font-size="26" font-weight="900">33%</text>
+            <text x="802" y="156" text-anchor="middle" fill="#6b513a" font-size="10.5" font-weight="600">equal partner</text>
+          </g>
+        </svg>
+      </div>
+      <div class="label">Decision rights over the region</div>
+      <div class="chips">
+        <span class="chip">Regional P&amp;L</span><span class="chip">Hiring</span><span class="chip">Budget allocation</span><span class="chip">Localized strategy</span>
+      </div>
+      <div class="pull orange">
+        <div class="k">Wanted: a European co-founder</div>
+        <div class="v">Europe's 33% is meant to be built with a partner — so I'm looking for a European co-founder to build it with.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C9 · 9.2 clean EU entity -->
+  <section class="c9">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>The build</div>
+      <div class="ghost">8.2</div>
+      <h2>A clean<br>European entity.</h2>
+      <p class="sub">An EU subsidiary — not a JV — for liability containment, clean IP ownership, and regulatory fit. I hold 33% at the holding level; the co-founder is rewarded through the operating company.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 250" role="img" aria-label="Holding company over the operating company; you hold 33% at holding, co-founder rewarded via the operating company">
+          <rect x="350" y="30" width="300" height="72" rx="14" fill="#232a33"/>
+          <text x="500" y="72" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">HOLDING</text>
+          <line x1="500" y1="102" x2="500" y2="146" stroke="#232a33" stroke-width="2.5"/>
+          <rect x="350" y="146" width="300" height="72" rx="14" fill="#fff" stroke="#232a33" stroke-width="2"/>
+          <text x="500" y="178" text-anchor="middle" fill="#232a33" font-size="15" font-weight="800">Werkmaatschappij · OpCo</text>
+          <text x="500" y="199" text-anchor="middle" fill="#6b6276" font-size="12" font-weight="700">co-founder: phantom / profit-share</text>
+          <text x="120" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#7a8290" transform="rotate(-90 120 130)">SUBSIDIARY, NOT A JV</text>
+        </svg>
+      </div>
+      <div class="chips">
+        <span class="chip">Liability containment</span><span class="chip">Clean IP ownership</span><span class="chip">Regulatory fit</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- C9 · 9.3 equal economics -->
+  <section class="c9">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>The build</div>
+      <div class="ghost">8.3</div>
+      <h2>Equal economics,<br>no cross-border mess.</h2>
+      <p class="sub">Structured to mirror equal-partner value without the cap-table and tax complexity of real cross-border shares.</p>
+    </div>
+    <div class="content">
+      <div class="ben">
+        <div class="bcard"><span class="dot"></span><h4>Phantom equity, not real shares</h4><p>Mirrors the value as a contractual payout — no cap-table or cross-border tax complexity.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Predetermined payouts</h4><p>Pay-out / dividends are predetermined, based on profits.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Regional / early exit</h4><p>Payout tied to the value of the local presence — with tag-along, drag-along &amp; anti-dilution across all three regions.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Global sell-out</h4><p>Converts to equal-partner (33%) economics of the total.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>2027 participation</h4><p>Direct participation in European growth activates, to support aggressive market penetration.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Profit reinvested</h4><p>Into MC&amp;V's own infrastructure.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Australia = production hub</h4><p>Initially — until there's enough scale to build the EU team locally.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>Brand Production OS</h4><p>IP sits in a separate entity (it needs external investment); terms to be discussed.</p></div>
+        <div class="bcard"><span class="dot"></span><h4>No exclusivity</h4><p>Not an exclusive commitment — I'll keep a few smaller side projects running alongside the build.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C9 · 9.4 roadmap -->
+  <section class="c9">
+    <div class="band">
+      <div class="eyebrow"><span class="d">◆</span>The build</div>
+      <div class="ghost">8.4</div>
+      <h2>The roadmap.</h2>
+      <p class="sub">From transition to scale — stand up the company and structure, build the AI-native foundation, then announce and scale.</p>
+    </div>
+    <div class="content">
+      <div class="viz">
+        <svg viewBox="0 0 1000 210" role="img" aria-label="Roadmap: transition in August, build-out Sept to Nov, announcement TBD, scaling by January">
+          <defs><marker id="rmx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7a8290"/></marker></defs>
+          <line x1="60" y1="40" x2="945" y2="40" stroke="#cfd4da" stroke-width="1.5" marker-end="url(#rmx)"/>
+          <text x="60" y="28" font-size="10.5" font-weight="800" letter-spacing="1.5" fill="#7a8290">TIME →</text>
+          <g text-anchor="middle">
+            <rect x="60" y="56" width="205" height="58" rx="9" fill="#C4875A"/><text x="162" y="82" fill="#fff" font-size="13" font-weight="800">Transition</text><text x="162" y="101" fill="#fff" font-size="10.5" font-weight="600">August</text>
+            <text x="162" y="141" fill="#3a4350" font-size="10">Relocate + set up the</text><text x="162" y="155" fill="#3a4350" font-size="10">company structure</text>
+            <rect x="273" y="56" width="205" height="58" rx="9" fill="#E7AD81"/><text x="375" y="82" fill="#3a2a1c" font-size="13" font-weight="800">Build out</text><text x="375" y="101" fill="#3a2a1c" font-size="10.5" font-weight="600">Sept – Nov</text>
+            <text x="375" y="141" fill="#3a4350" font-size="10">Build the 6.3–6.9 layers</text><text x="375" y="155" fill="#3a4350" font-size="10">+ AI-native foundation</text>
+            <rect x="486" y="56" width="205" height="58" rx="9" fill="#FF8C57"/><text x="588" y="82" fill="#fff" font-size="13" font-weight="800">Announcement</text><text x="588" y="101" fill="#fff" font-size="10.5" font-weight="600">timing TBD</text>
+            <text x="588" y="141" fill="#3a4350" font-size="10">Go public when the</text><text x="588" y="155" fill="#3a4350" font-size="10">timing is right</text>
+            <rect x="699" y="56" width="246" height="58" rx="9" fill="#FF6623"/><text x="822" y="82" fill="#fff" font-size="13" font-weight="800">Scaling</text><text x="822" y="101" fill="#fff" font-size="10.5" font-weight="600">January at the latest</text>
+            <text x="822" y="141" fill="#3a4350" font-size="10">Aggressive market</text><text x="822" y="155" fill="#3a4350" font-size="10">penetration</text>
+          </g>
+        </svg>
+      </div>
+      <div class="pull orange">
+        <div class="k">The shape of it</div>
+        <div class="v">Transition through August, build the foundation Sept–Nov, announce when the timing's right, and start scaling by January at the latest.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 10 — CLOSE ============ -->
+  <div class="divider" id="ch10" style="text-align:center;padding-top:120px;padding-bottom:120px">
+    <div class="eyebrow" style="justify-content:center">Chapter 9</div>
+    <h2 style="margin-left:auto;margin-right:auto;max-width:18ch">Phew — that was a lot.<br>Let's discuss. :)</h2>
+  </div>
+
+  <footer>MC&amp;V · My homework on joining MC&amp;V — Ch.1 Why We Do It · Ch.2 Why AI · Ch.3 Competition · Ch.4 What We Build · Ch.5 Challenges &amp; Risks · Ch.6 Value Architecture &amp; Creation · Ch.7 Brand Production OS · Ch.8 The Build · Ch.9 Let's discuss.</footer>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('progressbar');
+  function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?((h.scrollTop||document.body.scrollTop)/max*100):0)+'%';}
+  document.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
+  var rev=[].slice.call(document.querySelectorAll('.content, .statement'));
+  rev.forEach(function(el){el.classList.add('reveal');});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+    rev.forEach(function(el){io.observe(el);});
+    var links=[].slice.call(document.querySelectorAll('.navmenu a'));
+    var nav=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+    [].slice.call(document.querySelectorAll('[id^="ch"], #top')).forEach(function(el){nav.observe(el);});
+  } else { rev.forEach(function(el){el.classList.add('in');}); }
+})();
+</script>
+</body>
+</html>
